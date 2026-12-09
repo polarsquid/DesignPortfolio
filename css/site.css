@@ -1,0 +1,70 @@
+/* Shared styles for the whole portfolio.
+   VOICE: a designer's workbench, precise and calm, with a little handmade warmth.
+   IDEA: a self-healing cutting mat with work pinned out on it like a crit wall.
+   COLOUR and TYPE: mat green field, paper cards, masking-tape orange; Archivo wide + Inter, mono only for dimensions.
+   Every page links this file; project pages add their own CSS on top. */
+
+:root{
+  color-scheme:light dark;
+  --mat:light-dark(#24463b,#17302a);
+  --grid:light-dark(rgba(255,255,255,.09),rgba(255,255,255,.06));
+  --grid2:light-dark(rgba(255,255,255,.2),rgba(255,255,255,.13));
+  --paper:light-dark(#f5f3ee,#e9e6de);
+  --ink:#17191a;
+  --mute:#5d625f;
+  --tape:#ff5a1f;
+  --bar:light-dark(#f5f3ee,#111c19);
+  --barink:light-dark(#17191a,#e8ebe8);
+  --line:rgba(23,25,26,.14);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:118%;margin:0;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--tape);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Cutting-mat background: 20 px minor grid, 100 px major grid */
+.mat{background:
+  linear-gradient(var(--grid2) 1px,transparent 1px) 0 0/100px 100px,
+  linear-gradient(90deg,var(--grid2) 1px,transparent 1px) 0 0/100px 100px,
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px,
+  var(--mat)}
+
+/* Top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:12px;padding:8px max(2vw,12px);background:var(--bar);color:var(--barink);border-bottom:1px solid rgba(127,127,127,.25);min-height:53px}
+.brand{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:700;white-space:nowrap;font-size:15px;text-decoration:none}
+.brand span{font-weight:400;opacity:.65}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.chips a,.chips button{flex:none;border:0;background:none;color:inherit;padding:0 10px;height:36px;line-height:36px;border-radius:18px;font-size:14px;white-space:nowrap;text-decoration:none}
+.chips a:hover,.chips button:hover{background:rgba(127,127,127,.15)}
+.chips [aria-current=true]{background:var(--barink);color:var(--bar)}
+.tools{display:flex;gap:4px;align-items:center;flex:none}
+.tools button{height:36px;min-width:36px;border:1px solid rgba(127,127,127,.35);background:none;color:inherit;border-radius:8px;padding:0 10px;font-size:14px}
+@media(max-width:760px){.brand span{display:none}}
+
+/* Paper cards with a strip of masking tape */
+.card{position:relative;background:var(--paper);border-radius:3px;padding:28px 30px 30px;box-shadow:0 1px 0 rgba(0,0,0,.25),0 14px 30px -12px rgba(0,0,0,.45)}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;background:var(--tape);opacity:.85;transform:rotate(-2deg)}
+.card h2{font-size:34px;font-weight:700;margin-bottom:12px}
+.card h3{font-size:18px;font-weight:600;margin:20px 0 6px}
+.card p{margin:0 0 10px;color:#2b2f2d;max-width:62ch}
+.kicker{font-size:14px;color:var(--mute);margin-bottom:6px}
+.sample{display:inline-block;font-size:13px;color:#8a3a12;background:#ffe5d8;border-radius:3px;padding:2px 8px;margin-bottom:14px}
+
+/* Photo grids: add or remove <figure class="ph"> freely, rows wrap on their own.
+   Set columns per grid with style="--c:3" */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(var(--c,2),minmax(0,1fr))}
+.ph{margin:0}
+.ph .slot{position:relative;aspect-ratio:var(--ar,4/3);border:1.5px dashed #a6aaa5;border-radius:2px;display:grid;place-items:center;color:#8c918d;
+  background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(0,0,0,.035) 10px 11px)}
+.ph .slot svg{width:34px;height:34px}
+.ph .n{position:absolute;top:8px;left:10px;font-family:"JetBrains Mono",monospace;font-size:12px;color:#5d625f}
+.ph img{display:block;width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:2px;background:#ddd}
+.ph figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+@media(max-width:600px){.card{padding:22px 18px}.card h2{font-size:28px}.grid{--c:1!important}}

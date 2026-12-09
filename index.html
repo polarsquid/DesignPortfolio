@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Industrial Design</title>
+<meta name="description" content="Industrial design portfolio: soft goods, products and making.">
+<meta name="claude:search" content="Landing page of an industrial design portfolio. Project cards are pinned to a dark green cutting-mat background like a crit wall; each opens a full case study, starting with a hand-sewn sensory cube toy. Contact details sit in the footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body class="mat">
+<header class="bar">
+  <a class="brand" href="index.html">Your Name <span>/ Industrial design</span></a>
+  <nav class="chips" aria-label="Site">
+    <a href="#work" aria-current="true">Work</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hello">
+    <span class="sample">Replace your name, intro and contact details</span>
+    <h1>Your Name</h1>
+    <p>Industrial designer. I design and make physical products, from first sketch and pattern through prototypes to the finished object.</p>
+  </section>
+
+  <section id="work" class="wall" aria-label="Projects">
+    <!-- One <a class="proj"> per project. Copy this block for the next one. -->
+    <a class="proj" href="projects/sensory-cube/index.html">
+      <article class="card">
+        <figure class="ph" data-src="projects/sensory-cube/images/cover.jpg" data-alt="Sensory cube, the finished toy">
+          <div class="slot" style="background:#e9e4d8">
+            <svg viewBox="0 0 120 120" style="width:46%;height:auto" aria-hidden="true">
+              <path d="M60 14 104 36 60 58 16 36Z" fill="#d9a441"/><path d="M16 36 60 58V108L16 86Z" fill="#c8674a"/><path d="M104 36 60 58V108L104 86Z" fill="#8fa58c"/>
+              <g fill="#f3ead6"><circle cx="60" cy="30" r="3"/><circle cx="44" cy="37" r="3"/><circle cx="76" cy="37" r="3"/><circle cx="60" cy="44" r="3"/></g>
+              <path d="M22 60q10-6 18 2t16 2M22 76q10-6 18 2t16 2" stroke="#f3e4d6" stroke-width="3" fill="none"/>
+            </svg>
+          </div>
+        </figure>
+        <div class="kicker">Soft goods · 2026</div>
+        <h2>Sensory cube</h2>
+        <p>A hand-sewn plush cube for babies: six faces, six ways to touch, hear and look.</p>
+        <div class="tags"><span>Pattern making</span><span>Prototyping</span><span>Sewing</span><span>3D capture</span></div>
+      </article>
+    </a>
+
+    <div class="empty">Next project<br>goes here</div>
+    <div class="empty">And another</div>
+  </section>
+
+  <footer id="contact" class="foot">
+    <span><b>Email</b> ___@___</span>
+    <span><b>LinkedIn</b> ___</span>
+    <span><b>Based in</b> ___</span>
+  </footer>
+</main>
+
+<script src="js/photos.js"></script>
+</body>
+</html>

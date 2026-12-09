@@ -1,0 +1,53 @@
+/* Sensory cube page: the workbench canvas.
+   LAYOUT: cards sit in four columns that flow top to bottom, so a card grows when you add photos
+   and the cards below it move down. Column widths are set on each .col in index.html. */
+
+html,body{height:100%}
+body{background:var(--mat);overflow:hidden}
+#zl{width:44px;text-align:center}
+@media(max-width:760px){#zl{display:none}}
+@media(max-width:600px){.bar .brand{display:none}}
+
+#vp{position:fixed;inset:53px 0 0 0;overflow:hidden;touch-action:none;cursor:grab}
+#vp.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:100px;padding:80px;transform-origin:0 0}
+.col{flex:none;display:flex;flex-direction:column;gap:90px}
+.ruler{position:absolute;left:0;top:14px;display:flex;color:rgba(255,255,255,.45);font-family:"JetBrains Mono",monospace;font-size:12px;pointer-events:none}
+.ruler span{width:100px;padding-left:4px}
+.cl{scroll-margin-top:70px}
+
+/* List view: one readable column, in story order */
+body.list{overflow:auto}
+body.list #vp{position:static;overflow:visible;cursor:auto;touch-action:auto;padding:80px max(4vw,14px) 60px}
+body.list #world{position:static;transform:none!important;flex-direction:column;align-items:stretch;gap:56px;padding:0;max-width:900px;margin:0 auto}
+body.list .col{display:contents}
+body.list .ruler,body.list #zin,body.list #zout,body.list #zl{display:none}
+#overview{order:1}#object{order:2}#brief{order:3}#research{order:4}#faces{order:5}#pattern{order:6}
+#prototypes{order:7}#construction{order:8}#specs{order:9}#final{order:10}#reflection{order:11}
+
+/* Overview title block */
+.tb{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+.tb td{border:1px solid var(--ink);padding:7px 10px;vertical-align:top}
+.tb td:first-child{width:34%;font-size:12px;color:var(--mute);font-family:"JetBrains Mono",monospace}
+.hero-t{font-size:52px;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
+
+/* 3D object */
+#object .stage{position:relative;width:100%;aspect-ratio:1}
+#splat{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.dim{position:absolute;inset:0;pointer-events:none;color:rgba(255,255,255,.75)}
+.olab{position:absolute;left:24px;bottom:18px;color:#fff}
+.olab h2{font-size:28px;font-weight:700}
+#splat-status{color:rgba(255,255,255,.7);margin-top:4px}
+
+/* Six faces */
+.net{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}
+.net ol{margin:0;padding:0;list-style:none;font-size:14px}
+.net li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.net li b{font-family:Archivo,sans-serif;font-stretch:118%}
+.net li span{color:var(--mute)}
+
+/* Spec sheet */
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.spec th,.spec td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{font-weight:500;color:var(--mute);width:30%}
+@media(max-width:600px){.net{grid-template-columns:1fr}.hero-t{font-size:40px}}
