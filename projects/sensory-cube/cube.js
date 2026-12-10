@@ -47,7 +47,7 @@ vp.addEventListener('scroll', () => { if (!isList() && (vp.scrollTop || vp.scrol
 const pts = new Map(); let last = null;
 vp.addEventListener('pointerdown', e => {
   if (isList() || e.target.closest('[data-nopan],a,button')) return;
-  cancelAnimationFrame(anim); vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); vp.classList.add('drag'); last = null;
+  cancelAnimationFrame(anim); getSelection()?.removeAllRanges(); vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); vp.classList.add('drag'); last = null;
 });
 vp.addEventListener('pointermove', e => {
   if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId);
@@ -60,6 +60,8 @@ vp.addEventListener('pointermove', e => {
     last = {d, cx, cy};
   }
 });
+// Stop browsers (Firefox especially) from picking up images or text as a drag-and-drop
+vp.addEventListener('dragstart', e => { if (!isList()) e.preventDefault(); });
 const up = e => { pts.delete(e.pointerId); last = null; if (!pts.size) vp.classList.remove('drag'); };
 vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
 
