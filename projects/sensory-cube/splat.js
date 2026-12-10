@@ -43,7 +43,7 @@ function gen(){
   return S}
 const splats=gen();
 let mesh=null;
-// Real capture: set data-splat="splat/cube.sog" (or .spz/.ply) on the canvas in index.html.
+// Real capture: set data-splat="splat/cube.sog" (or .spz/.ply) on the canvas in cube-index.html.
 const url=cv.dataset.splat||'';
 
 function fallback(why){
