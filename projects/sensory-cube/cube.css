@@ -10,6 +10,9 @@ body{background:var(--mat);overflow:hidden}
 
 #vp{position:fixed;inset:53px 0 0 0;overflow:hidden;touch-action:none;cursor:grab}
 #vp.drag{cursor:grabbing}
+/* Canvas view: dragging pans, so no text selection or image ghost-dragging (list view stays selectable) */
+body:not(.list) #vp{-webkit-user-select:none;user-select:none}
+body:not(.list) #vp img{-webkit-user-drag:none}
 #world{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:100px;padding:80px;transform-origin:0 0}
 .col{flex:none;display:flex;flex-direction:column;gap:90px}
 .ruler{position:absolute;left:0;top:14px;display:flex;color:rgba(255,255,255,.45);font-family:"JetBrains Mono",monospace;font-size:12px;pointer-events:none}
