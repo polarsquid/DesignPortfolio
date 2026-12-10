@@ -63,11 +63,11 @@ vp.addEventListener('pointermove', e => {
 const up = e => { pts.delete(e.pointerId); last = null; if (!pts.size) vp.classList.remove('drag'); };
 vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
 
-// Trackpad scroll pans; pinch or Ctrl/Cmd + scroll zooms
+// Scroll wheel and trackpad zoom around the cursor (panning is drag). Trackpad pinch arrives as Ctrl + wheel.
 vp.addEventListener('wheel', e => {
   if (isList()) return; e.preventDefault(); cancelAnimationFrame(anim); const r = vp.getBoundingClientRect();
-  if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY * .01), e.clientX - r.left, e.clientY - r.top);
-  else { x -= e.deltaX; y -= e.deltaY; apply(); }
+  const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+  zoomAt(Math.exp(-d * (e.ctrlKey ? .01 : .0015)), e.clientX - r.left, e.clientY - r.top);
 }, {passive: false});
 const zc = f => zoomAt(f, vp.clientWidth / 2, vp.clientHeight / 2);
 document.getElementById('zin').onclick = () => zc(1.25);
