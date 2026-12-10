@@ -75,12 +75,22 @@ function frame(m){
 try{
   const SP=await import('@sparkjsdev/spark');
   const spark=new SP.SparkRenderer({renderer:R});scene.add(spark);
-  const wait=m=>Promise.race([m.initialized,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),20000))]);
-  let real=false;
-  if(url){try{mesh=new SP.SplatMesh({url});mesh.quaternion.set(1,0,0,0);scene.add(mesh);await wait(mesh);frame(mesh);real=true}
-    catch(e){console.warn('Could not load '+url+', showing placeholder',e);if(mesh)scene.remove(mesh)}}
-  if(!real){mesh=new SP.SplatMesh({constructSplats:(ps)=>{for(const s of splats)ps.pushSplat(s.p,s.s,s.q,s.o,s.c)}});scene.add(mesh);await wait(mesh)}
-  status.textContent=real?'3D Gaussian splat · drag to orbit':`Placeholder splat · ${splats.length.toLocaleString()} gaussians · drag to orbit`;
+  const wait=(m,ms)=>Promise.race([m.initialized,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timed out after '+ms/1000+' s')),ms))]);
+  let real=false,problem='';
+  if(url&&location.protocol==='file:')problem='open the page through a local server or GitHub Pages, browsers block loading it from a file';
+  else if(url){
+    const name=url.split('/').pop();
+    try{
+      // Check the file is there first, for a clear message if the name or folder is wrong.
+      const head=await fetch(url,{method:'HEAD'});
+      if(!head.ok)throw new Error(head.status===404?'file not found, check the name and folder (capitals matter)':'server answered '+head.status);
+      status.textContent='Loading '+name+'…';
+      mesh=new SP.SplatMesh({url,onProgress:e=>{if(e.total)status.textContent=`Loading ${name}… ${Math.round(e.loaded/e.total*100)}%`}});
+      mesh.quaternion.set(1,0,0,0);scene.add(mesh);await wait(mesh,120000);frame(mesh);real=true;
+    }catch(e){console.warn('Could not load '+url+', showing placeholder',e);problem=e.message||String(e);if(mesh){scene.remove(mesh);mesh=null}}
+  }
+  if(!real){mesh=new SP.SplatMesh({constructSplats:(ps)=>{for(const s of splats)ps.pushSplat(s.p,s.s,s.q,s.o,s.c)}});scene.add(mesh);await wait(mesh,20000)}
+  status.textContent=real?'3D Gaussian splat · drag to orbit':problem?`Placeholder · couldn't load ${url}: ${problem}`:`Placeholder splat · ${splats.length.toLocaleString()} gaussians · drag to orbit`;
 }catch(err){console.warn('Spark unavailable, using point preview',err);fallback(true)}
 addEventListener('unhandledrejection',e=>{if(mesh&&/wasm|WebAssembly/i.test(String(e.reason)))fallback(true)});
 
