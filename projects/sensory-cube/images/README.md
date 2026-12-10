@@ -20,7 +20,7 @@ Name each photo after its shot number on the page, then save it here as a JPG. E
 
 **Size:** export around 1600 px on the long side at about 80% JPEG quality. That's roughly 200–400 KB each and keeps the page fast.
 
-**Adding a photo slot:** in `../index.html`, copy one `<figure class="ph" ...>...</figure>` block, give it a new file name (for example `images/S10b.jpg`) and a new caption. The grid adds rows as needed, and the card grows.
+**Adding a photo slot:** in `../cube-index.html`, copy one `<figure class="ph" ...>...</figure>` block, give it a new file name (for example `images/S10b.jpg`) and a new caption. The grid adds rows as needed, and the card grows.
 
 **Removing a slot:** delete its `<figure>` block.
 
