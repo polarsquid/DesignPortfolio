@@ -58,12 +58,26 @@ function fallback(why){
   scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:.04,vertexColors:true,map:new THREE.CanvasTexture(c),transparent:true,alphaTest:.35,depthWrite:true})));
   status.textContent='Placeholder · point preview'+(why?' (splat renderer unavailable here)':'');}
 
+
+// Centre and size a real capture to fit the view. Uses the middle 90% of splats on each axis,
+// so stray floaters from the capture don't throw the framing off.
+function frame(m){
+  const xs=[],ys=[],zs=[];
+  m.forEachSplat((i,c)=>{xs.push(c.x);ys.push(c.y);zs.push(c.z)});
+  if(!xs.length)return;
+  const mid=a=>{a.sort((p,q)=>p-q);const lo=a[Math.floor(a.length*.05)],hi=a[Math.floor(a.length*.95)];return[(lo+hi)/2,hi-lo]};
+  const [cx,sx]=mid(xs),[cy,sy]=mid(ys),[cz,sz]=mid(zs);
+  const k=1.6/Math.max(sx,sy,sz,1e-6);
+  m.scale.setScalar(k);
+  m.position.copy(new THREE.Vector3(cx,cy,cz).applyQuaternion(m.quaternion).multiplyScalar(-k));
+}
+
 try{
   const SP=await import('@sparkjsdev/spark');
   const spark=new SP.SparkRenderer({renderer:R});scene.add(spark);
   const wait=m=>Promise.race([m.initialized,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),20000))]);
   let real=false;
-  if(url){try{mesh=new SP.SplatMesh({url});mesh.quaternion.set(1,0,0,0);scene.add(mesh);await wait(mesh);real=true}
+  if(url){try{mesh=new SP.SplatMesh({url});mesh.quaternion.set(1,0,0,0);scene.add(mesh);await wait(mesh);frame(mesh);real=true}
     catch(e){console.warn('Could not load '+url+', showing placeholder',e);if(mesh)scene.remove(mesh)}}
   if(!real){mesh=new SP.SplatMesh({constructSplats:(ps)=>{for(const s of splats)ps.pushSplat(s.p,s.s,s.q,s.o,s.c)}});scene.add(mesh);await wait(mesh)}
   status.textContent=real?'3D Gaussian splat · drag to orbit':`Placeholder splat · ${splats.length.toLocaleString()} gaussians · drag to orbit`;
