@@ -9,7 +9,7 @@ css/home.css                    landing page only
 js/photos.js                    swaps photo placeholders for real photos
 projects/
   sensory-cube/
-    index.html                  the case study (workbench canvas)
+    cube-index.html             the case study page (workbench canvas)
     cube.css                    layout for this page
     cube.js                     pan, zoom, section links, list view
     splat.js                    3D view (Spark + three.js)
@@ -43,11 +43,12 @@ Cards grow and shrink with their content, and the cards below them move to make 
 
 1. Export the cleaned capture from SuperSplat as `.sog` (smallest) or `.spz`.
 2. Save it as `projects/sensory-cube/splat/cube.sog`.
-3. In `projects/sensory-cube/index.html`, find `data-splat=""` on the canvas and change it to `data-splat="splat/cube.sog"`.
+3. In `projects/sensory-cube/cube-index.html`, find `data-splat=""` on the canvas and change it to `data-splat="splat/cube.sog"`.
 
 If the cube appears upside down or tilted, change the line `mesh.quaternion.set(1,0,0,0)` in `splat.js`. Using `(0,0,0,1)` removes the flip. Keep splat files under about 25 MB, because GitHub warns above 50 MB and blocks files over 100 MB.
 
 ## Add another project
 
 1. Copy `projects/sensory-cube` to `projects/new-name` and replace the content.
-2. On the landing page, copy the `<a class="proj">` block and point it at the new folder.
+2. Rename its page after the project, for example `lamp-index.html`. Only the site's landing page is called `index.html`, so it can't be overwritten by accident.
+3. On the landing page, copy the `<a class="proj">` block and point its `href` at the new page, for example `projects/lamp/lamp-index.html`.
