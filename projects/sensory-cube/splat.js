@@ -8,7 +8,14 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,50);
 cam.position.set(2.9,2.1,3.6);
-const ctl=new OrbitControls(cam,cv);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=1.4;
+// Auto-orbit: SPIN is the speed (2 = one turn in about 30 s; 0.6 = about 100 s).
+// After someone turns the cube by hand, it waits RESUME_AFTER ms, then eases back into spinning.
+const SPIN=0.6,RESUME_AFTER=8000,EASE_IN=2500;
+const ctl=new OrbitControls(cam,cv);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=SPIN;
+let resumeTimer=0,easeStart=0;
+ctl.addEventListener('start',()=>{clearTimeout(resumeTimer);easeStart=0;ctl.autoRotate=false});
+ctl.addEventListener('end',()=>{if(reduce)return;clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{easeStart=performance.now();ctl.autoRotateSpeed=0;ctl.autoRotate=true},RESUME_AFTER)});
+const easeSpin=()=>{if(!easeStart)return;const t=Math.min(1,(performance.now()-easeStart)/EASE_IN);ctl.autoRotateSpeed=SPIN*t*t*(3-2*t);if(t>=1)easeStart=0};
 const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w&&h){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}};
 new ResizeObserver(size).observe(cv);size();
 
@@ -96,4 +103,4 @@ addEventListener('unhandledrejection',e=>{if(mesh&&/wasm|WebAssembly/i.test(Stri
 
 let visible=true;
 new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(cv);
-R.setAnimationLoop(()=>{if(!visible||document.hidden)return;ctl.update();R.render(scene,cam)});
+R.setAnimationLoop(()=>{if(!visible||document.hidden)return;easeSpin();ctl.update();R.render(scene,cam)});
