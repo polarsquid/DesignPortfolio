@@ -42,6 +42,14 @@ body:not(.list) #vp img{-webkit-user-drag:none}
 .card .ph .slot{background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--line) 45%,transparent) 10px 11px),var(--ground)}
 .card .sample{margin-bottom:4px}
 
+/* ---- Photos keep their true shape ----
+   Photos in a .grid line up in rows of one height: each photo's width follows its own proportions
+   (--ratio, set by js/photos.js once it loads), so nothing is cropped. Empty slots use --ar until then.
+   Every row fills the card's width. --c on a grid still sets roughly how many photos sit in a row. */
+.card .ph img{aspect-ratio:auto;height:auto}
+.card .grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-4);container-type:inline-size}
+.card .grid>.ph{--r:var(--ratio,var(--ar,4/3));flex:calc(var(--r) * 1000) 1 calc(var(--r) * 60cqw / var(--c,2))}
+
 /* Overview: the featured panel, as the first card */
 .hero-t{font-size:56px;line-height:.95;font-weight:700;letter-spacing:-.035em}
 .overview .ts-part--xl{margin-bottom:-4px}
