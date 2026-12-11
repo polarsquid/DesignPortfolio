@@ -7,10 +7,10 @@ The project page for the Sensory Cube, in the **canvas** format: the case study 
 | File | What it does |
 |---|---|
 | `cube-index.html` | The page itself: **all the text**, the cards, the photo slots and the 3D object. This is the file to edit for any wording. |
-| `cube.css` | The look that is special to this page: the top bar, the dotted canvas, the cards, the floating 3D object, the cube net, the pattern drawing, the spec table and the list view. |
+| `cube.css` | The look that is special to this page: the top bar, the dotted canvas, the cards, the floating 3D object, the cube net, the spec table and the list view. |
 | `cube.js` | Makes the canvas work: drag to pan, scroll or pinch to zoom, the section buttons in the top bar, the arrow, `+`, `-` and `0` keys, and the List view / Canvas view button. It also opens the page centred on the 3D object. |
 | `splat.js` | The 3D view of the cube. Loads the Gaussian splat with Spark and three.js, frames it, lets you drag to orbit, and slowly spins it. If the file can't load, it shows a generated placeholder cube instead and says why in the status line. |
-| `images/` | Photos for this project. Its `README.md` has the shot list (`cover.jpg`, `S01.jpg` to `S19.jpg`) and the recommended size. |
+| `images/` | Photos for this project. Its `README.md` has the shot list (`cover.jpg`, `S01.jpg` to `S24.jpg`, `net-design.png` and `net-built.jpg`) and the recommended size. |
 | `splat/` | The 3D scan, `SensoryCube.sog`. To use a different file, save it here and change `data-splat="splat/…"` in `cube-index.html`. |
 | `README.md` | This file. |
 
@@ -29,12 +29,11 @@ These live outside this folder and are used by every page on the site, so a chan
 ## Where to find things in `cube-index.html`
 
 - **Title, intro, caption and specs:** the first card, `<section class="cl" id="overview">`. The specs (Role, For, Size, Materials, Duration) are the `<dt>` and `<dd>` pairs.
-- **Each case-study card:** search for its id: `id="brief"`, `id="research"`, `id="faces"`, `id="pattern"`, `id="prototypes"`, `id="construction"`, `id="specs"`, `id="final"`, `id="reflection"`. In each one:
+- **Each case-study card:** search for its id: `id="brief"`, `id="inspiration"`, `id="intent"`, `id="planning"`, `id="materials"`, `id="construction"`, `id="seams"`, `id="final"`, `id="reflection"`. In each one:
   - `<span class="ts-label">` is the small label (e.g. "01 — Brief")
   - `<h2>` is the heading, `<h3>` a subheading
   - `<p>` is a paragraph
   - `<figcaption>` is the caption under a photo
-- **The orange "Sample copy…" badge:** at the top of the Brief card. Delete that `<span class="sample">…</span>` line once your own text is in.
 - **The 3D object:** `<section class="cl" id="object">`. The "W ___ mm" and "H ___ mm" dimension labels and the "The object" heading are here.
 - **Section buttons in the top bar:** the `<button class="ts-chip" data-go="…">` lines near the top. Change the button text if you rename a section, but leave the `data-go` value alone: it must match the card's `id`.
 - **What search engines show:** `<meta name="description" content="…">` at the very top.
