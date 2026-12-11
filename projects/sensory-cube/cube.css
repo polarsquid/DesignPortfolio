@@ -49,11 +49,12 @@ body:not(.list) #vp img{-webkit-user-drag:none}
 .overview dt,.overview dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}
 .overview dt{color:var(--mute)}
 
-/* The object: stage card */
-.card.object{padding:0;overflow:hidden;gap:0}
-.object .feature-stage{min-height:0;aspect-ratio:1;border-radius:0;flex:none}
-.object-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px 24px;border-top:1px solid var(--line)}
-.object-bar h2{font-size:22px;margin-right:auto}
+/* The object: the splat floats straight on the canvas, no card */
+.float-stage{position:relative;width:100%;aspect-ratio:1}
+#splat{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.dim{position:absolute;inset:0;pointer-events:none;color:var(--mute)}
+.olab{position:absolute;left:28px;bottom:20px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.olab h2{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
 
 /* Six faces */
 .net{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start;color:var(--ink)}
