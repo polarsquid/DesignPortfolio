@@ -124,25 +124,16 @@
   </div>
   <div class="col" style="width:780px">
     <section class="cl" id="object">
-  <div class="card object">
-    <div class="feature-stage" id="stage" data-view="3d">
-      <div class="layer layer-3d">
-        <canvas id="splat" data-splat="splat/SensoryCube.sog" data-nopan aria-label="Interactive 3D view of the cube. Drag to orbit."></canvas>
-      </div>
-      <div class="layer layer-photo">
-        <figure class="ph" data-src="images/S16.jpg" data-alt="The finished Sensory Cube, three-quarter view">
-          <div class="slot ph-slot"><span>Hero photo · S16</span></div>
-        </figure>
-      </div>
-      <span class="feature-state"><span class="ts-led is-live" id="view-led"></span><span class="ts-label" id="view-label" style="color:var(--ink)">3D · drag to orbit</span></span>
-      <span class="feature-note" id="splat-status">Loading 3D view…</span>
-    </div>
-    <div class="object-bar">
+  <div class="float-stage">
+    <canvas id="splat" data-splat="splat/SensoryCube.sog" data-nopan aria-label="Interactive 3D view of the cube. Drag to orbit."></canvas>
+    <svg class="dim" viewBox="0 0 780 780" aria-hidden="true">
+      <g stroke="currentColor" fill="none" stroke-width="1"><path d="M190 700H590M190 690v20M590 690v20"/><path d="M690 200V560M680 200h20M680 560h20"/><circle cx="390" cy="390" r="330" stroke-dasharray="2 8" opacity=".6"/></g>
+      <g fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="13"><text x="360" y="724">W ___ mm</text><text x="704" y="385">H ___ mm</text></g>
+    </svg>
+    <div class="olab">
+      <span class="ts-label" style="display:flex;align-items:center;gap:8px;color:var(--ink)"><span class="ts-led is-live"></span>3D · drag to orbit</span>
       <h2>The object</h2>
-      <div class="ts-seg" role="group" aria-label="View mode" data-view-switch>
-        <button type="button" data-view="3d" data-label="3D · drag to orbit" aria-pressed="true">3D</button>
-        <button type="button" data-view="photo" data-label="Photo" aria-pressed="false">Photo</button>
-      </div>
+      <span class="ts-caption" id="splat-status">Loading 3D view…</span>
     </div>
   </div>
 </section>
@@ -242,7 +233,6 @@
 </main>
 
 <script src="../../js/photos.js"></script>
-<script src="../../js/project.js"></script>
 <script src="cube.js"></script>
 <script type="module" src="splat.js"></script>
 </body>
