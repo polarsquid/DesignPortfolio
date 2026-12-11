@@ -1,56 +1,83 @@
-/* Sensory cube page: the workbench canvas.
-   LAYOUT: cards sit in four columns that flow top to bottom, so a card grows when you add photos
-   and the cards below it move down. Column widths are set on each .col in index.html. */
+/* Sensory Cube: the free-drag canvas, in the Two Sea Studio style.
+   LAYOUT: cards sit in five columns, the 3D object alone in the middle one; each column flows top to bottom, so a card grows when you add photos
+   and the cards below it move down. Column widths are set on each .col in cube-index.html.
+   cube.js does the panning, zooming, section links and list view. */
 
 html,body{height:100%}
-body{background:var(--mat);overflow:hidden}
-#zl{width:44px;text-align:center}
-@media(max-width:760px){#zl{display:none}}
-@media(max-width:600px){.bar .brand{display:none}}
+body{overflow:hidden}
 
-#vp{position:fixed;inset:53px 0 0 0;overflow:hidden;touch-action:none;cursor:grab}
+/* ---- Top bar ---- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:16px;min-height:64px;padding:10px clamp(12px,2.4vw,32px);background:var(--ground);border-bottom:1px solid var(--line)}
+.bar .brand{flex:none}
+.bar .brand img{height:28px}
+.bar .brand span{font-size:17px}
+.bar .brand small{font:500 12px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:4px}
+.bar .ts-chips{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}
+.bar .ts-chip{flex:none}
+.bar .ts-chip[aria-current="true"]{background:var(--ink);color:var(--on-ink)}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.tools .zbtn{width:40px;height:40px;border:1.5px solid var(--ink);border-radius:var(--radius-pill);background:transparent;color:var(--ink);font:600 18px/1 var(--font-sans);cursor:pointer}
+#zl{width:52px;text-align:center;font:900 18px/1 var(--font-dot)}
+@media (max-width:900px){.bar .brand small{display:none}}
+@media (max-width:760px){#zl,.tools .zbtn{display:none}.bar .brand span{display:none}}
+
+/* ---- The canvas ---- */
+#vp{position:fixed;inset:64px 0 0 0;overflow:hidden;touch-action:none;cursor:grab;
+  background:radial-gradient(circle,var(--line) 1.2px,transparent 1.6px) 0 0/24px 24px,var(--ground)}
 #vp.drag{cursor:grabbing}
-/* Canvas view: dragging pans, so no text selection or image ghost-dragging (list view stays selectable) */
 body:not(.list) #vp{-webkit-user-select:none;user-select:none}
 body:not(.list) #vp img{-webkit-user-drag:none}
-#world{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:100px;padding:80px;transform-origin:0 0}
-.col{flex:none;display:flex;flex-direction:column;gap:90px}
-.ruler{position:absolute;left:0;top:14px;display:flex;color:rgba(255,255,255,.45);font-family:"JetBrains Mono",monospace;font-size:12px;pointer-events:none}
-.ruler span{width:100px;padding-left:4px}
-.cl{scroll-margin-top:70px}
+/* Five columns, vertically centred, so the object column sits in the middle with cards around it */
+#world{position:absolute;left:0;top:0;display:flex;align-items:center;gap:96px;padding:96px;transform-origin:0 0}
+.col{flex:none;display:flex;flex-direction:column;gap:80px}
+.ruler{position:absolute;left:96px;top:40px;display:flex;font:400 12px/16px var(--font-mono);color:var(--mute);pointer-events:none}
+.ruler span{width:100px;padding-left:6px;border-left:1px solid var(--mute)}
+.cl{scroll-margin-top:88px}
 
-/* List view: one readable column, in story order */
-body.list{overflow:auto}
-body.list #vp{position:static;overflow:visible;cursor:auto;touch-action:auto;padding:80px max(4vw,14px) 60px}
-body.list #world{position:static;transform:none!important;flex-direction:column;align-items:stretch;gap:56px;padding:0;max-width:900px;margin:0 auto}
-body.list .col{display:contents}
-body.list .ruler,body.list #zin,body.list #zout,body.list #zl{display:none}
-#overview{order:1}#object{order:2}#brief{order:3}#research{order:4}#faces{order:5}#pattern{order:6}
-#prototypes{order:7}#construction{order:8}#specs{order:9}#final{order:10}#reflection{order:11}
+/* ---- Cards ---- */
+.card{background:var(--panel);border-radius:var(--radius-lg);padding:32px 36px 36px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 40px -28px rgba(0,0,0,.35)}
+.card h2{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.card h3{font-size:20px;line-height:1.2;font-weight:700;margin-top:6px}
+.card p{max-width:62ch}
+.card .ph .slot{background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--line) 45%,transparent) 10px 11px),var(--ground)}
+.card .sample{margin-bottom:4px}
 
-/* Overview title block */
-.tb{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
-.tb td{border:1px solid var(--ink);padding:7px 10px;vertical-align:top}
-.tb td:first-child{width:34%;font-size:12px;color:var(--mute);font-family:"JetBrains Mono",monospace}
-.hero-t{font-size:52px;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
+/* Overview: the featured panel, as the first card */
+.hero-t{font-size:56px;line-height:.95;font-weight:700;letter-spacing:-.035em}
+.overview .ts-part--xl{margin-bottom:-4px}
+.overview dl{margin:8px 0 0;display:grid;grid-template-columns:120px 1fr;font:400 13px/20px var(--font-mono)}
+.overview dt,.overview dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}
+.overview dt{color:var(--mute)}
 
-/* 3D object */
-#object .stage{position:relative;width:100%;aspect-ratio:1}
-#splat{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
-.dim{position:absolute;inset:0;pointer-events:none;color:rgba(255,255,255,.75)}
-.olab{position:absolute;left:24px;bottom:18px;color:#fff}
-.olab h2{font-size:28px;font-weight:700}
-#splat-status{color:rgba(255,255,255,.7);margin-top:4px}
+/* The object: stage card */
+.card.object{padding:0;overflow:hidden;gap:0}
+.object .feature-stage{min-height:0;aspect-ratio:1;border-radius:0;flex:none}
+.object-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px 24px;border-top:1px solid var(--line)}
+.object-bar h2{font-size:22px;margin-right:auto}
 
 /* Six faces */
-.net{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}
-.net ol{margin:0;padding:0;list-style:none;font-size:14px}
-.net li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
-.net li b{font-family:Archivo,sans-serif;font-stretch:118%}
-.net li span{color:var(--mute)}
+.net{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start;color:var(--ink)}
+.net svg{width:100%;height:auto}
+.net ol{margin:0;padding:0;list-style:none;font-size:15px}
+.net li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.net li b{font:900 18px/1.3 var(--font-dot);color:var(--signal-text)}
+.net li span{color:var(--mute);font-size:14px}
+
+/* Pattern drawing */
+.pattern{width:100%;height:auto;color:var(--ink)}
+.pattern .m{fill:var(--mute)}
 
 /* Spec sheet */
-.spec{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-.spec th,.spec td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.spec th{font-weight:500;color:var(--mute);width:30%}
-@media(max-width:600px){.net{grid-template-columns:1fr}.hero-t{font-size:40px}}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{font:400 13px/20px var(--font-mono);color:var(--mute);width:30%}
+
+/* ---- List view: one readable column, in story order (default on phones) ---- */
+body.list{overflow:auto}
+body.list #vp{position:static;overflow:visible;cursor:auto;touch-action:auto;padding:96px clamp(16px,4vw,48px) 64px;background:var(--ground)}
+body.list #world{position:static;transform:none!important;flex-direction:column;align-items:stretch;gap:40px;padding:0;max-width:900px;margin:0 auto}
+body.list .col{display:contents}
+body.list .ruler,body.list .zbtn,body.list #zl{display:none}
+#overview{order:1}#object{order:2}#brief{order:3}#research{order:4}#faces{order:5}#pattern{order:6}
+#prototypes{order:7}#construction{order:8}#specs{order:9}#final{order:10}#reflection{order:11}
+@media (max-width:640px){.net{grid-template-columns:1fr}.hero-t{font-size:44px}.card{padding:24px 20px}}

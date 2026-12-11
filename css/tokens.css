@@ -1,0 +1,60 @@
+/* Two Sea Studio tokens, from the style guide (tokens.json).
+   Light is the default; dark follows the device setting. */
+:root{
+  color-scheme:light dark;
+  --ground:#e8e6e1;
+  --panel:#f4f3ef;
+  --stage:#ebe9e4;
+  --track:#d6d3cc;
+  --line:#c9c6bf;
+  --mute:#55534e;
+  --ink:#1a1a1a;
+  --on-ink:#f4f3ef;
+  --signal:#ff4f1a;
+  --ink-on-signal:#1a1a1a;
+  --signal-text:#b03409;
+  --focus:#b03409;
+  --render-top:#fbfaf8;
+  --render-side:#dcd9d3;
+  --render-shade:#c7c3bc;
+  --led-glow:0 0 8px rgba(255,79,26,0.6);
+  --render-floor:0 18px 24px -18px rgba(0,0,0,0.35);
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:40px;
+  --space-8:48px;
+  --space-9:64px;
+  --space-10:96px;
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --radius-pill:999px;
+  --font-sans:"Inter Tight", Inter, system-ui, sans-serif;
+  --font-dot:Doto, "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#121212;
+    --panel:#1c1c1b;
+    --stage:#181817;
+    --track:#2a2927;
+    --line:#34332f;
+    --mute:#a5a29b;
+    --ink:#eceae5;
+    --on-ink:#121212;
+    --signal:#ff5a28;
+    --ink-on-signal:#121212;
+    --signal-text:#ff7a50;
+    --focus:#ff7a50;
+    --render-top:#e6e4df;
+    --render-side:#a9a6a0;
+    --render-shade:#7c7974;
+    --led-glow:0 0 10px rgba(255,90,40,0.7);
+    --render-floor:0 18px 24px -18px rgba(0,0,0,0.8);
+  }
+}

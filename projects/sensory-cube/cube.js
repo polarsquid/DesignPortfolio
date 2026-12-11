@@ -21,12 +21,13 @@ function rectOf(id){
   let r;
   if (id === 'all') r = {x: 0, y: 0, w: world.offsetWidth, h: world.offsetHeight};
   else if (id === 'overview') r = union(['overview', 'object']);
+  else if (id === 'start') { const b = box(document.getElementById('object')); return {x: b.x - 260, y: b.y - 160, w: b.w + 520, h: b.h + 320}; }
   else { const el = document.getElementById(id); if (!el || !el.classList.contains('cl')) return null; r = box(el); }
   return {x: r.x - 30, y: r.y - 30, w: r.w + 60, h: r.h + 60};
 }
 function go(id){
   const r = rectOf(id); if (!r) return;
-  chips.forEach(c => c.setAttribute('aria-current', c.dataset.go === id));
+  chips.forEach(c => c.setAttribute('aria-current', c.dataset.go === (id === 'start' ? 'object' : id)));
   if (isList()) { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); return; }
   const W = vp.clientWidth, H = vp.clientHeight, nk = clamp(Math.min(W / r.w, H / r.h), MIN, 1.15);
   const tx = (W - r.w * nk) / 2 - r.x * nk, ty = (H - r.h * nk) / 2 - r.y * nk;
@@ -37,7 +38,8 @@ function go(id){
     x = sx + (tx - sx) * e; y = sy + (ty - sy) * e; k = sk + (nk - sk) * e; apply(); if (p < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-const fromHash = () => { const h = location.hash.slice(1); go(rectOf(h) ? h : 'overview'); };
+// With no #section in the address, open centred on the 3D object with the nearest cards around it.
+const fromHash = () => { const h = location.hash.slice(1); go(h && rectOf(h) ? h : 'start'); };
 chips.forEach(c => c.addEventListener('click', () => { if (location.hash === '#' + c.dataset.go) go(c.dataset.go); else location.hash = c.dataset.go; }));
 addEventListener('hashchange', fromHash);
 // Anchor links scroll even overflow:hidden boxes; keep the canvas still.

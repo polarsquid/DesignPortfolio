@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porada Table — Two Sea Studio</title>
+<meta name="description" content="TS-002 Porada Table: [one-line description].">
+<meta name="theme-color" content="#e8e6e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/logo/logo-ink.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800;900&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</defs></svg>
+<div class="page">
+
+<header class="site-head">
+  <a class="brand" href="../../index.html">
+    <picture>
+      <source srcset="../../assets/logo/logo-light.png" media="(prefers-color-scheme: dark)">
+      <img src="../../assets/logo/logo-ink.png" alt="" width="28" height="32">
+    </picture>
+    <span>Two Sea Studio</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../../index.html#work">Index</a>
+    <a href="../../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- FEATURED PANEL: info on the left, the object in the middle, view switch, specs and section links on the right. -->
+<section class="feature" aria-label="Porada Table">
+  <div class="feature-info">
+    <span class="ts-label">Part</span>
+    <span class="ts-part ts-part--xl">002</span>
+    <h1>Porada Table</h1>
+    <p>[One or two sentences: what the table is, who it's for, and what makes it different.]</p>
+    <span class="ts-caption">TS-002 / Furniture / [YEAR]</span>
+  </div>
+
+  <!-- Views: "render" (the house render style), "photo" (P12). To add a 3D view later,
+       add a <div class="layer layer-3d"> and a 3D button, as on the Sensory Cube page. -->
+  <div class="feature-stage" id="stage" data-view="render">
+    <div class="layer layer-render">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <ellipse cx="100" cy="176" rx="82" ry="12" fill="#000" opacity=".12"/>
+          <path d="M112 50 V116" stroke-width="7" stroke-linecap="round" style="stroke:var(--render-shade)"/>
+          <path d="M36 88 V158 M164 80 V150" stroke-width="7" stroke-linecap="round" style="stroke:var(--render-side)"/>
+          <polygon points="28,80 88,112 88,119 28,87" style="fill:var(--render-side)"/>
+          <polygon points="88,112 172,72 172,79 88,119" style="fill:var(--render-shade)"/>
+          <polygon points="28,80 112,40 172,72 88,112" style="fill:var(--render-top)"/>
+          <path d="M88 119 V186" stroke-width="7" stroke-linecap="round" style="stroke:var(--render-side)"/>
+          <circle cx="100" cy="76" r="5" style="fill:var(--signal)"/>
+        </svg>
+    </div>
+    <div class="layer layer-photo">
+      <figure class="ph" data-src="images/P12.jpg" data-alt="The finished Porada Table, three-quarter view">
+        <div class="slot ph-slot"><span>Hero photo · P12</span></div>
+      </figure>
+    </div>
+    <span class="feature-state"><span class="ts-led" id="view-led"></span><span class="ts-label" id="view-label" style="color:var(--ink)">Render</span></span>
+    <span class="feature-note">Placeholder render: swap in your CAD render</span>
+  </div>
+
+  <div class="feature-panel">
+    <div class="panel">
+      <span class="ts-label">View</span>
+      <div class="ts-seg" role="group" aria-label="View mode" data-view-switch>
+        <button type="button" data-view="render" data-label="Render" aria-pressed="true">Render</button>
+        <button type="button" data-view="photo" data-label="Photo" aria-pressed="false">Photo</button>
+      </div>
+    </div>
+    <div class="panel">
+      <span class="ts-label">Specs</span>
+      <dl>
+        <dt>Role</dt><dd>[ROLE]</dd>
+        <dt>For</dt><dd>[CLIENT OR CONTEXT]</dd>
+        <dt>Size</dt><dd>[W] × [D] × [H] mm</dd>
+        <dt>Materials</dt><dd>[MATERIALS]</dd>
+        <dt>Duration</dt><dd>[DURATION]</dd>
+      </dl>
+    </div>
+    <div class="panel">
+      <span class="ts-label">Jump to</span>
+      <nav class="jump" aria-label="Sections">
+        <a href="#brief">Brief</a><a href="#research">Research</a><a href="#concept">Concept</a><a href="#form">Form</a><a href="#detail">Detail</a><a href="#making">Making</a><a href="#specs">Specs</a><a href="#final">Final</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY: one <section class="sec"> per step. Add, remove or reorder freely. -->
+<div class="study">
+  <span class="sample" style="margin-bottom:16px">Template — replace every [bracket] and photo slot with your own</span>
+
+  <section class="sec" id="brief">
+    <div class="sec-head"><span class="ts-label">01 — Brief</span><h2>[The question the table answers]</h2></div>
+    <div class="sec-body">
+      <p>[Two or three sentences: who the table is for, where it lives, and the problem or opportunity that started the project.]</p>
+      <h3>Constraints</h3>
+      <p>[Size, budget, materials, making method, or anything the table had to do or avoid.]</p>
+    </div>
+  </section>
+  <section class="sec" id="research">
+    <div class="sec-head"><span class="ts-label">02 — Research</span><h2>[What you looked at]</h2></div>
+    <div class="sec-body">
+      <p>[Reference tables, materials, joinery, how people actually use a table like this.]</p>
+      <div class="grid" style="--c:2">
+        <figure class="ph" data-src="images/P01.jpg"><div class="slot"><span class="n">P01</span><svg><use href="#cam"/></svg></div><figcaption>Reference tables or a mood board</figcaption></figure>
+        <figure class="ph" data-src="images/P02.jpg"><div class="slot"><span class="n">P02</span><svg><use href="#cam"/></svg></div><figcaption>Material samples or offcuts, top-down</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="concept">
+    <div class="sec-head"><span class="ts-label">03 — Concept</span><h2>[The idea in one line]</h2></div>
+    <div class="sec-body">
+      <p>[The direction you chose and why, and what you left behind.]</p>
+      <div class="grid" style="--c:3">
+        <figure class="ph" data-src="images/P03.jpg"><div class="slot"><span class="n">P03</span><svg><use href="#cam"/></svg></div><figcaption>Early sketches, flat and evenly lit</figcaption></figure>
+        <figure class="ph" data-src="images/P04.jpg"><div class="slot"><span class="n">P04</span><svg><use href="#cam"/></svg></div><figcaption>Sketch models or scale mock-ups</figcaption></figure>
+        <figure class="ph" data-src="images/P05.jpg"><div class="slot"><span class="n">P05</span><svg><use href="#cam"/></svg></div><figcaption>The chosen concept, cleaned up</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="form">
+    <div class="sec-head"><span class="ts-label">04 — Form</span><h2>[Developing the shape]</h2></div>
+    <div class="sec-body">
+      <p>[Proportions, profile and stance: how the form was refined in CAD or by hand.]</p>
+      <div class="grid" style="--c:1">
+        <figure class="ph" data-src="images/P06.jpg" style="--ar:16/9"><div class="slot"><span class="n">P06</span><svg><use href="#cam"/></svg></div><figcaption>CAD views: plan, elevation and three-quarter</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="detail">
+    <div class="sec-head"><span class="ts-label">05 — Detail</span><h2>[The joint that makes it]</h2></div>
+    <div class="sec-body">
+      <p>[The key detail: how top, legs and frame meet, and why it is built that way.]</p>
+      <div class="grid" style="--c:2">
+        <figure class="ph" data-src="images/P07.jpg"><div class="slot"><span class="n">P07</span><svg><use href="#cam"/></svg></div><figcaption>Exploded view or section of the joint</figcaption></figure>
+        <figure class="ph" data-src="images/P08.jpg"><div class="slot"><span class="n">P08</span><svg><use href="#cam"/></svg></div><figcaption>Close-up of the real joint</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="making">
+    <div class="sec-head"><span class="ts-label">06 — Making</span><h2>[From timber to table]</h2></div>
+    <div class="sec-body">
+      <p>[Tools, processes and the order of work. Note anything that changed once you started making.]</p>
+      <div class="grid" style="--c:3">
+        <figure class="ph" data-src="images/P09.jpg"><div class="slot"><span class="n">P09</span><svg><use href="#cam"/></svg></div><figcaption>Cutting or machining the parts</figcaption></figure>
+        <figure class="ph" data-src="images/P10.jpg"><div class="slot"><span class="n">P10</span><svg><use href="#cam"/></svg></div><figcaption>Dry fit before glue-up</figcaption></figure>
+        <figure class="ph" data-src="images/P11.jpg"><div class="slot"><span class="n">P11</span><svg><use href="#cam"/></svg></div><figcaption>Finishing: sanding, oiling or coating</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="specs">
+    <div class="sec-head"><span class="ts-label">07 — Specification</span><h2>Materials and finish</h2></div>
+    <div class="sec-body">
+      <table class="spec">
+        <tr><th scope="row">Top</th><td>[MATERIAL, THICKNESS]</td></tr>
+        <tr><th scope="row">Base</th><td>[MATERIAL]</td></tr>
+        <tr><th scope="row">Joinery</th><td>[JOINTS, FIXINGS]</td></tr>
+        <tr><th scope="row">Finish</th><td>[FINISH]</td></tr>
+        <tr><th scope="row">Dimensions</th><td>[W] × [D] × [H] mm</td></tr>
+        <tr><th scope="row">Weight</th><td>[WEIGHT] kg</td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="sec" id="final">
+    <div class="sec-head"><span class="ts-label">08 — Outcome</span><h2>The finished table</h2></div>
+    <div class="sec-body">
+      <figure class="ph" data-src="images/P12.jpg"><div class="slot"><span class="n">P12</span><svg><use href="#cam"/></svg></div><figcaption>Hero: three-quarter view on a plain background</figcaption></figure>
+      <div class="grid" style="--c:2">
+        <figure class="ph" data-src="images/P13.jpg" style="--ar:1"><div class="slot"><span class="n">P13</span><svg><use href="#cam"/></svg></div><figcaption>In a room, for scale</figcaption></figure>
+        <figure class="ph" data-src="images/P14.jpg" style="--ar:1"><div class="slot"><span class="n">P14</span><svg><use href="#cam"/></svg></div><figcaption>Detail of the surface or edge</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="reflection">
+    <div class="sec-head"><span class="ts-label">09 — Reflection</span><h2>What I'd do next</h2></div>
+    <div class="sec-body">
+      <p>[What worked, what you would change for a second version or a production run, and what the project taught you.]</p>
+    </div>
+  </section>
+</div>
+
+<nav class="next" aria-label="More work" style="padding:0 0 64px">
+  <a class="ts-btn ts-btn--outline" href="../../index.html#work">← Back to the index</a>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <span>© Two Sea Studio</span>
+  <span>TS-002</span>
+</footer>
+</div>
+
+<script src="../../js/photos.js"></script>
+<script src="../../js/project.js"></script>
+</body>
+</html>

@@ -3,212 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sensory Cube — Portfolio</title>
-<meta name="description" content="Case study: a hand-sewn plush sensory cube for babies, from research and pattern making to prototypes and the finished toy.">
-<meta name="claude:search" content="Industrial design portfolio case study for a handmade plush sensory cube toy for babies. Visitors pan and zoom around a dark green cutting-mat workbench where project cards, process photos, pattern drawings and a spec sheet are pinned around a rotatable 3D Gaussian splat of the cube. Also has a list view that reads like a normal scrolling case study.">
+<title>Sensory Cube — Two Sea Studio</title>
+<meta name="description" content="TS-001 Sensory Cube: a hand-sewn plush sensory cube for babies, from research and pattern making to prototypes and the finished toy.">
+<meta name="theme-color" content="#e8e6e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/logo/logo-ink.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800;900&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/components.css">
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="cube.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","@sparkjsdev/spark":"https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"}}</script>
 </head>
-<body class="mat">
-<header class="bar">
-  <a class="brand" href="../../index.html">Portfolio <span>/ Sensory cube</span></a>
-  <nav class="chips" id="chips" aria-label="Project sections">
-    <button data-go="overview">Overview</button><button data-go="object">Object</button><button data-go="brief">Brief</button><button data-go="research">Research</button><button data-go="faces">Six faces</button><button data-go="pattern">Pattern</button><button data-go="prototypes">Prototypes</button><button data-go="construction">Construction</button><button data-go="specs">Specs</button><button data-go="final">Final</button><button data-go="reflection">Reflection</button>
-  </nav>
-  <div class="tools">
-    <button id="zout" aria-label="Zoom out">−</button><span id="zl" class="mono">100%</span><button id="zin" aria-label="Zoom in">+</button>
-    <button id="viewbtn" aria-pressed="false">List view</button>
-  </div>
-</header>
-
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 </defs></svg>
 
-<main id="vp" class="mat" tabindex="0" aria-label="Project workbench. Drag to pan, scroll or pinch to zoom.">
+<header class="bar">
+  <a class="brand" href="../../index.html" aria-label="Two Sea Studio, back to the index">
+    <picture>
+      <source srcset="../../assets/logo/logo-light.png" media="(prefers-color-scheme: dark)">
+      <img src="../../assets/logo/logo-ink.png" alt="" width="24" height="28">
+    </picture>
+    <span>Two Sea Studio</span><small>/ TS-001</small>
+  </a>
+  <nav class="ts-chips" id="chips" aria-label="Project sections">
+    <button class="ts-chip" data-go="overview">Overview</button><button class="ts-chip" data-go="object">Object</button><button class="ts-chip" data-go="brief">Brief</button><button class="ts-chip" data-go="research">Research</button><button class="ts-chip" data-go="faces">Six faces</button><button class="ts-chip" data-go="pattern">Pattern</button><button class="ts-chip" data-go="prototypes">Prototypes</button><button class="ts-chip" data-go="construction">Construction</button><button class="ts-chip" data-go="specs">Specs</button><button class="ts-chip" data-go="final">Final</button><button class="ts-chip" data-go="reflection">Reflection</button>
+  </nav>
+  <div class="tools">
+    <button class="zbtn" id="zout" aria-label="Zoom out">−</button><span id="zl">100%</span><button class="zbtn" id="zin" aria-label="Zoom in">+</button>
+    <button class="ts-btn ts-btn--outline ts-btn--sm" id="viewbtn" aria-pressed="false">List view</button>
+  </div>
+</header>
+
+<main id="vp" tabindex="0" aria-label="Project canvas. Drag to pan, scroll or pinch to zoom.">
 <div id="world">
   <div class="ruler" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>mm</span></div>
   <div class="col" style="width:600px">
-    <section class="cl" id="overview">
-  <div class="card">
-    <span class="sample">Sample copy and shot list — replace with your own words and photos</span>
-    <div class="kicker">Soft goods · Infant product · 2026</div>
-    <h1 class="hero-t">Sensory cube</h1>
-    <p style="margin-top:14px">A hand-sewn plush cube for a baby's first months: six faces, six ways to touch, hear and look. Designed, patterned and sewn from scratch, from first sketch to finished toy.</p>
-    <table class="tb">
-      <tr><td>Project</td><td>Plush sensory cube toy</td></tr>
-      <tr><td>Role</td><td>Concept, pattern making, prototyping, sewing</td></tr>
-      <tr><td>For</td><td>Infant, 0–12 months</td></tr>
-      <tr><td>Size</td><td>___ × ___ × ___ mm</td></tr>
-      <tr><td>Materials</td><td>Cotton, minky, crinkle film, ribbon, fibrefill</td></tr>
-      <tr><td>Duration</td><td>___ weeks</td></tr>
-    </table>
-  </div>
-</section>
     <section class="cl" id="brief">
   <div class="card">
-    <div class="kicker">01 · Brief</div>
+    <span class="sample">Sample copy and shot list — replace with your own words and photos</span>
+    <span class="ts-label">01 — Brief</span>
     <h2>One toy, every sense</h2>
-    <p>Babies explore with their hands and mouths long before they can play with anything structured. The brief: a soft object that rewards every grab with a different texture, sound or sight, is safe to chew, and survives the washing machine.</p>
-    <h3>Constraints</h3>
-    <p>No hard parts or loose trims. Every tag and loop sewn into a seam. Light enough for a baby to lift, big enough not to swallow, washable at 40°C.</p>
+      <p>Babies explore with their hands and mouths long before they can play with anything structured. The brief: a soft object that rewards every grab with a different texture, sound or sight, is safe to chew, and survives the washing machine.</p>
+      <h3>Constraints</h3>
+      <p>No hard parts or loose trims. Every tag and loop sewn into a seam. Light enough for a baby to lift, big enough not to swallow, washable at 40°C.</p>
   </div>
 </section>
     <section class="cl" id="research">
   <div class="card">
-    <div class="kicker">02 · Research</div>
+    <span class="ts-label">02 — Research</span>
     <h2>Textures, contrast, safety</h2>
-    <p>Existing sensory toys, high-contrast patterns for young eyes, and the fabric bin: what crinkles, what's soft, what frays.</p>
-    <div class="grid" style="margin-top:14px">
-      <figure class="ph" data-src="images/S01.jpg"><div class="slot"><span class="n">S01</span><svg><use href="#cam"/></svg></div><figcaption>Fabric swatches fanned out on the mat, shot from above</figcaption></figure>
-      <figure class="ph" data-src="images/S02.jpg"><div class="slot"><span class="n">S02</span><svg><use href="#cam"/></svg></div><figcaption>Reference toys or a mood board, or a screenshot of your Pinterest board</figcaption></figure>
-      <figure class="ph" data-src="images/S03.jpg"><div class="slot"><span class="n">S03</span><svg><use href="#cam"/></svg></div><figcaption>First sketches in your sketchbook, flat and evenly lit</figcaption></figure>
-      <figure class="ph" data-src="images/S04.jpg"><div class="slot"><span class="n">S04</span><svg><use href="#cam"/></svg></div><figcaption>Trims and notions: ribbons, crinkle film, mirror card</figcaption></figure>
-    </div>
+      <p>Existing sensory toys, high-contrast patterns for young eyes, and the fabric bin: what crinkles, what's soft, what frays.</p>
+      <div class="grid">
+        <figure class="ph" data-src="images/S01.jpg"><div class="slot"><span class="n">S01</span><svg><use href="#cam"/></svg></div><figcaption>Fabric swatches fanned out on the mat, shot from above</figcaption></figure>
+        <figure class="ph" data-src="images/S02.jpg"><div class="slot"><span class="n">S02</span><svg><use href="#cam"/></svg></div><figcaption>Reference toys or a mood board, or a screenshot of your Pinterest board</figcaption></figure>
+        <figure class="ph" data-src="images/S03.jpg"><div class="slot"><span class="n">S03</span><svg><use href="#cam"/></svg></div><figcaption>First sketches in your sketchbook, flat and evenly lit</figcaption></figure>
+        <figure class="ph" data-src="images/S04.jpg"><div class="slot"><span class="n">S04</span><svg><use href="#cam"/></svg></div><figcaption>Trims and notions: ribbons, crinkle film, mirror card</figcaption></figure>
+      </div>
+  </div>
+</section>
+  </div>
+  <div class="col" style="width:620px">
+    <section class="cl" id="overview">
+  <div class="card overview">
+    <span class="ts-label">Part</span>
+    <span class="ts-part ts-part--xl">001</span>
+    <h1 class="hero-t">Sensory Cube</h1>
+    <p>A hand-sewn plush cube for a baby's first months: six faces, six ways to touch, hear and look. Designed, patterned and sewn from scratch, from first sketch to finished toy.</p>
+    <span class="ts-caption">TS-001 / Soft goods + infant product / 2026</span>
+    <dl>
+      <dt>Role</dt><dd>Concept, pattern making, prototyping, sewing</dd>
+      <dt>For</dt><dd>Infant, 0–12 months</dd>
+      <dt>Size</dt><dd>___ × ___ × ___ mm</dd>
+      <dt>Materials</dt><dd>Cotton, minky, crinkle film, ribbon, fibrefill</dd>
+      <dt>Duration</dt><dd>___ weeks</dd>
+    </dl>
+  </div>
+</section>
+    <section class="cl" id="faces">
+  <div class="card">
+    <span class="ts-label">03 — Concept</span>
+    <h2>Six faces, six experiences</h2>
+      <div class="net">
+        <svg viewBox="0 0 330 250" role="img" aria-label="Unfolded cube net showing the six faces A to F">
+          <defs>
+            <pattern id="pA" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#b3c3ad"/><rect width="6" height="12" fill="#8fa58c"/></pattern>
+            <pattern id="pB" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f1ede4"/><rect width="20" height="20" fill="#1c1c1e"/><rect x="20" y="20" width="20" height="20" fill="#1c1c1e"/></pattern>
+            <pattern id="pC" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#d9a441"/><circle cx="10" cy="10" r="4" fill="#f3ead6"/></pattern>
+            <pattern id="pE" width="80" height="16" patternUnits="userSpaceOnUse"><rect width="80" height="16" fill="#c8674a"/><path d="M0 8q20-8 40 0t40 0" stroke="#f3e4d6" stroke-width="3" fill="none"/></pattern>
+          </defs>
+          <g stroke="currentColor" stroke-width="1.5">
+            <rect x="85" y="5" width="80" height="80" fill="url(#pC)"/>
+            <rect x="5" y="85" width="80" height="80" fill="url(#pA)"/>
+            <rect x="85" y="85" width="80" height="80" fill="url(#pE)"/>
+            <rect x="165" y="85" width="80" height="80" fill="url(#pB)"/>
+            <rect x="245" y="85" width="80" height="80" fill="#7f9bb0"/>
+            <rect x="85" y="165" width="80" height="80" fill="#d8cdb8"/>
+          </g>
+          <circle cx="285" cy="125" r="20" fill="#c9ced3" stroke="currentColor"/>
+          <path d="M85 165l80 80M165 165l-80 80" stroke="#b9ab90" stroke-width="2"/>
+          <g font-family="Inter Tight,sans-serif" font-weight="700" font-size="13" text-anchor="middle">
+            <g fill="#fff" stroke="#1a1a1a"><circle cx="102" cy="22" r="10"/><circle cx="22" cy="102" r="10"/><circle cx="102" cy="102" r="10"/><circle cx="182" cy="102" r="10"/><circle cx="262" cy="102" r="10"/><circle cx="102" cy="182" r="10"/></g>
+            <g fill="#1a1a1a"><text x="102" y="27">C</text><text x="22" y="107">A</text><text x="102" y="107">E</text><text x="182" y="107">B</text><text x="262" y="107">F</text><text x="102" y="187">D</text></g>
+          </g>
+        </svg>
+        <ol>
+          <li><b>A</b><div>Crinkle panel<br><span>Film sewn between layers; sound on squeeze</span></div></li>
+          <li><b>B</b><div>Contrast checks<br><span>Black and white for early vision</span></div></li>
+          <li><b>C</b><div>Raised dots<br><span>Bumpy texture for fingers and gums</span></div></li>
+          <li><b>D</b><div>Quilted base<br><span>Stitched cross, a stable side to sit on</span></div></li>
+          <li><b>E</b><div>Wave print<br><span>Warm colour, with ribbon tags in its seams</span></div></li>
+          <li><b>F</b><div>Mirror window<br><span>Soft baby-safe mirror film</span></div></li>
+        </ol>
+      </div>
   </div>
 </section>
   </div>
   <div class="col" style="width:780px">
     <section class="cl" id="object">
-  <div class="stage">
-    <canvas id="splat" data-splat="splat/SensoryCube.sog" data-nopan aria-label="Interactive 3D view of the cube. Drag to orbit."></canvas>
-    <svg class="dim" viewBox="0 0 780 780" aria-hidden="true">
-      <g stroke="currentColor" fill="none" stroke-width="1"><path d="M190 700H590M190 690v20M590 690v20"/><path d="M690 200V560M680 200h20M680 560h20"/><circle cx="390" cy="390" r="330" stroke-dasharray="2 8" opacity=".5"/></g>
-      <g fill="currentColor" font-family="JetBrains Mono,monospace" font-size="13"><text x="360" y="724">W ___ mm</text><text x="704" y="385">H ___ mm</text></g>
-    </svg>
-    <div class="olab"><h2>The object</h2><div id="splat-status" class="mono">Loading 3D view…</div></div>
+  <div class="card object">
+    <div class="feature-stage" id="stage" data-view="3d">
+      <div class="layer layer-3d">
+        <canvas id="splat" data-splat="splat/SensoryCube.sog" data-nopan aria-label="Interactive 3D view of the cube. Drag to orbit."></canvas>
+      </div>
+      <div class="layer layer-photo">
+        <figure class="ph" data-src="images/S16.jpg" data-alt="The finished Sensory Cube, three-quarter view">
+          <div class="slot ph-slot"><span>Hero photo · S16</span></div>
+        </figure>
+      </div>
+      <span class="feature-state"><span class="ts-led is-live" id="view-led"></span><span class="ts-label" id="view-label" style="color:var(--ink)">3D · drag to orbit</span></span>
+      <span class="feature-note" id="splat-status">Loading 3D view…</span>
+    </div>
+    <div class="object-bar">
+      <h2>The object</h2>
+      <div class="ts-seg" role="group" aria-label="View mode" data-view-switch>
+        <button type="button" data-view="3d" data-label="3D · drag to orbit" aria-pressed="true">3D</button>
+        <button type="button" data-view="photo" data-label="Photo" aria-pressed="false">Photo</button>
+      </div>
+    </div>
+  </div>
+</section>
+  </div>
+  <div class="col" style="width:760px">
+    <section class="cl" id="pattern">
+  <div class="card">
+    <span class="ts-label">04 — Pattern</span>
+    <h2>Drafting the pieces</h2>
+      <p>Six identical face panels with a 10 mm seam allowance, plus ribbon tags folded into loops and caught in the seams. Notches keep the corners aligned when the box goes together.</p>
+      <svg class="pattern" viewBox="0 0 720 230" role="img" aria-label="Pattern pieces: face panel with seam allowance, notches and grainline, and a tag strip">
+        <g fill="none" stroke="currentColor">
+          <rect x="20" y="10" width="200" height="200" stroke-width="1.6"/>
+          <rect x="34" y="24" width="172" height="172" stroke-dasharray="6 5"/>
+          <path d="M120 10v8M120 202v8M20 110h8M212 110h8" stroke-width="2"/>
+          <path d="M120 60v100M112 70l8-10 8 10M112 150l8 10 8-10"/>
+          <rect x="300" y="80" width="260" height="44" stroke-width="1.6"/><path d="M300 102h260" stroke-dasharray="6 5"/>
+          <path d="M600 40h100M600 34v12M700 34v12"/>
+        </g>
+        <g font-family="IBM Plex Mono,monospace" font-size="13" fill="currentColor">
+          <text x="240" y="30">Face panel</text><text x="240" y="48" class="m">cut 1 × 6 fabrics</text><text x="240" y="66" class="m">10 mm SA</text>
+          <text x="300" y="148">Tag strip, fold on dashed line</text><text x="300" y="166" class="m">cut 5, ribbon</text>
+          <text x="622" y="28">100 mm</text><text x="128" y="114" class="m">grain</text>
+        </g>
+      </svg>
+      <div class="grid">
+        <figure class="ph" data-src="images/S05.jpg"><div class="slot"><span class="n">S05</span><svg><use href="#cam"/></svg></div><figcaption>Paper pattern pieces with markings, top-down on the mat</figcaption></figure>
+        <figure class="ph" data-src="images/S06.jpg"><div class="slot"><span class="n">S06</span><svg><use href="#cam"/></svg></div><figcaption>Fabric cut out and laid in order, ready to sew</figcaption></figure>
+      </div>
   </div>
 </section>
     <section class="cl" id="prototypes">
   <div class="card">
-    <div class="kicker">05 · Iteration</div>
+    <span class="ts-label">05 — Iteration</span>
     <h2>Three rounds to get it right</h2>
-    <div class="grid" style="--c:3;margin-top:14px">
-      <figure class="ph" data-src="images/S07.jpg"><div class="slot"><span class="n">S07</span><svg><use href="#cam"/></svg></div><figcaption><b>V1</b> · The first mock-up, even if it's scrappy</figcaption></figure>
-      <figure class="ph" data-src="images/S08.jpg"><div class="slot"><span class="n">S08</span><svg><use href="#cam"/></svg></div><figcaption><b>V2</b> · What changed, such as size, stuffing or tags</figcaption></figure>
-      <figure class="ph" data-src="images/S09.jpg"><div class="slot"><span class="n">S09</span><svg><use href="#cam"/></svg></div><figcaption><b>V3</b> · The final next to earlier versions</figcaption></figure>
-    </div>
-    <h3>What I learned</h3>
-    <p>Write a line per version: the problem you found, and the fix. This is the part reviewers read most closely.</p>
-  </div>
-</section>
-    <section class="cl" id="construction">
-  <div class="card">
-    <div class="kicker">06 · Making</div>
-    <h2>Construction sequence</h2>
-    <div class="grid" style="--c:3;margin-top:14px">
-      <figure class="ph" data-src="images/S10.jpg"><div class="slot"><span class="n">S10</span><svg><use href="#cam"/></svg></div><figcaption>Panels with crinkle and mirror layers basted</figcaption></figure>
-      <figure class="ph" data-src="images/S11.jpg"><div class="slot"><span class="n">S11</span><svg><use href="#cam"/></svg></div><figcaption>Tags pinned into a seam</figcaption></figure>
-      <figure class="ph" data-src="images/S12.jpg"><div class="slot"><span class="n">S12</span><svg><use href="#cam"/></svg></div><figcaption>At the machine, close on the presser foot</figcaption></figure>
-      <figure class="ph" data-src="images/S13.jpg"><div class="slot"><span class="n">S13</span><svg><use href="#cam"/></svg></div><figcaption>Inside out, before turning</figcaption></figure>
-      <figure class="ph" data-src="images/S14.jpg"><div class="slot"><span class="n">S14</span><svg><use href="#cam"/></svg></div><figcaption>Stuffing through the opening</figcaption></figure>
-      <figure class="ph" data-src="images/S15.jpg"><div class="slot"><span class="n">S15</span><svg><use href="#cam"/></svg></div><figcaption>Ladder stitch closing the last seam</figcaption></figure>
-    </div>
-  </div>
-</section>
-  </div>
-  <div class="col" style="width:780px">
-    <section class="cl" id="faces">
-  <div class="card">
-    <div class="kicker">03 · Concept</div>
-    <h2>Six faces, six experiences</h2>
-    <div class="net" style="margin-top:12px">
-      <svg viewBox="0 0 330 250" role="img" aria-label="Unfolded cube net showing the six faces A to F">
-        <defs>
-          <pattern id="pA" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#b3c3ad"/><rect width="6" height="12" fill="#8fa58c"/></pattern>
-          <pattern id="pB" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f1ede4"/><rect width="20" height="20" fill="#1c1c1e"/><rect x="20" y="20" width="20" height="20" fill="#1c1c1e"/></pattern>
-          <pattern id="pC" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#d9a441"/><circle cx="10" cy="10" r="4" fill="#f3ead6"/></pattern>
-          <pattern id="pE" width="80" height="16" patternUnits="userSpaceOnUse"><rect width="80" height="16" fill="#c8674a"/><path d="M0 8q20-8 40 0t40 0" stroke="#f3e4d6" stroke-width="3" fill="none"/></pattern>
-        </defs>
-        <g stroke="#17191a" stroke-width="1.5">
-          <rect x="85" y="5" width="80" height="80" fill="url(#pC)"/>
-          <rect x="5" y="85" width="80" height="80" fill="url(#pA)"/>
-          <rect x="85" y="85" width="80" height="80" fill="url(#pE)"/>
-          <rect x="165" y="85" width="80" height="80" fill="url(#pB)"/>
-          <rect x="245" y="85" width="80" height="80" fill="#7f9bb0"/>
-          <rect x="85" y="165" width="80" height="80" fill="#d8cdb8"/>
-        </g>
-        <circle cx="285" cy="125" r="20" fill="#c9ced3" stroke="#17191a"/>
-        <path d="M85 165l80 80M165 165l-80 80" stroke="#b9ab90" stroke-width="2"/>
-        <g font-family="Archivo,sans-serif" font-weight="700" font-size="13" text-anchor="middle">
-          <g fill="#fff" stroke="#17191a"><circle cx="102" cy="22" r="10"/><circle cx="22" cy="102" r="10"/><circle cx="102" cy="102" r="10"/><circle cx="182" cy="102" r="10"/><circle cx="262" cy="102" r="10"/><circle cx="102" cy="182" r="10"/></g>
-          <text x="102" y="27">C</text><text x="22" y="107">A</text><text x="102" y="107">E</text><text x="182" y="107">B</text><text x="262" y="107">F</text><text x="102" y="187">D</text>
-        </g>
-      </svg>
-      <ol>
-        <li><b>A</b><div>Crinkle panel<br><span>Film sewn between layers; sound on squeeze</span></div></li>
-        <li><b>B</b><div>Contrast checks<br><span>Black and white for early vision</span></div></li>
-        <li><b>C</b><div>Raised dots<br><span>Bumpy texture for fingers and gums</span></div></li>
-        <li><b>D</b><div>Quilted base<br><span>Stitched cross, a stable side to sit on</span></div></li>
-        <li><b>E</b><div>Wave print<br><span>Warm colour, with ribbon tags in its seams</span></div></li>
-        <li><b>F</b><div>Mirror window<br><span>Soft baby-safe mirror film</span></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-    <section class="cl" id="pattern">
-  <div class="card">
-    <div class="kicker">04 · Pattern</div>
-    <h2>Drafting the pieces</h2>
-    <p>Six identical face panels with a 10 mm seam allowance, plus ribbon tags folded into loops and caught in the seams. Notches keep the corners aligned when the box goes together.</p>
-    <svg viewBox="0 0 720 230" role="img" aria-label="Pattern pieces: face panel with seam allowance, notches and grainline, and a tag strip" style="width:100%;margin:8px 0 14px">
-      <g fill="none" stroke="#17191a">
-        <rect x="20" y="10" width="200" height="200" stroke-width="1.6"/>
-        <rect x="34" y="24" width="172" height="172" stroke-dasharray="6 5"/>
-        <path d="M120 10v8M120 202v8M20 110h8M212 110h8" stroke-width="2"/>
-        <path d="M120 60v100M112 70l8-10 8 10M112 150l8 10 8-10"/>
-        <rect x="300" y="80" width="260" height="44" stroke-width="1.6"/><path d="M300 102h260" stroke-dasharray="6 5"/>
-        <path d="M600 40h100M600 34v12M700 34v12"/>
-      </g>
-      <g font-family="JetBrains Mono,monospace" font-size="13" fill="#17191a">
-        <text x="240" y="30">Face panel</text><text x="240" y="48" fill="#5d625f">cut 1 × 6 fabrics</text><text x="240" y="66" fill="#5d625f">10 mm SA</text>
-        <text x="300" y="148">Tag strip, fold on dashed line</text><text x="300" y="166" fill="#5d625f">cut 5, ribbon</text>
-        <text x="622" y="28">100 mm</text><text x="128" y="114" fill="#5d625f">grain</text>
-      </g>
-    </svg>
-    <div class="grid">
-      <figure class="ph" data-src="images/S05.jpg"><div class="slot"><span class="n">S05</span><svg><use href="#cam"/></svg></div><figcaption>Paper pattern pieces with markings, top-down on the mat</figcaption></figure>
-      <figure class="ph" data-src="images/S06.jpg"><div class="slot"><span class="n">S06</span><svg><use href="#cam"/></svg></div><figcaption>Fabric cut out and laid in order, ready to sew</figcaption></figure>
-    </div>
+      <div class="grid" style="--c:3">
+        <figure class="ph" data-src="images/S07.jpg"><div class="slot"><span class="n">S07</span><svg><use href="#cam"/></svg></div><figcaption><b>V1</b> · The first mock-up, even if it's scrappy</figcaption></figure>
+        <figure class="ph" data-src="images/S08.jpg"><div class="slot"><span class="n">S08</span><svg><use href="#cam"/></svg></div><figcaption><b>V2</b> · What changed, such as size, stuffing or tags</figcaption></figure>
+        <figure class="ph" data-src="images/S09.jpg"><div class="slot"><span class="n">S09</span><svg><use href="#cam"/></svg></div><figcaption><b>V3</b> · The final next to earlier versions</figcaption></figure>
+      </div>
+      <h3>What I learned</h3>
+      <p>Write a line per version: the problem you found, and the fix. This is the part reviewers read most closely.</p>
   </div>
 </section>
     <section class="cl" id="specs">
   <div class="card">
-    <div class="kicker">07 · Specification</div>
+    <span class="ts-label">07 — Specification</span>
     <h2>Materials and safety</h2>
-    <table class="spec">
-      <tr><th>Outer</th><td>Cotton poplin, minky, cotton print</td></tr>
-      <tr><th>Inner layers</th><td>Crinkle film, soft mirror film, batting</td></tr>
-      <tr><th>Fill</th><td>Polyester fibrefill</td></tr>
-      <tr><th>Seams</th><td>Straight stitch, 10 mm SA, backtacked over each tag</td></tr>
-      <tr><th>Small parts</th><td>None: no buttons, beads or eyes</td></tr>
-      <tr><th>Care</th><td>Machine wash in a laundry bag, air dry</td></tr>
-      <tr><th>Checked against</th><td>Toy safety guidance for under-3s (AS/NZS ISO 8124), as a design reference only</td></tr>
-    </table>
+      <table class="spec">
+        <tr><th scope="row">Outer</th><td>Cotton poplin, minky, cotton print</td></tr>
+        <tr><th scope="row">Inner layers</th><td>Crinkle film, soft mirror film, batting</td></tr>
+        <tr><th scope="row">Fill</th><td>Polyester fibrefill</td></tr>
+        <tr><th scope="row">Seams</th><td>Straight stitch, 10 mm SA, backtacked over each tag</td></tr>
+        <tr><th scope="row">Small parts</th><td>None: no buttons, beads or eyes</td></tr>
+        <tr><th scope="row">Care</th><td>Machine wash in a laundry bag, air dry</td></tr>
+        <tr><th scope="row">Checked against</th><td>Toy safety guidance for under-3s (AS/NZS ISO 8124), as a design reference only</td></tr>
+      </table>
   </div>
 </section>
   </div>
   <div class="col" style="width:700px">
+    <section class="cl" id="construction">
+  <div class="card">
+    <span class="ts-label">06 — Making</span>
+    <h2>Construction sequence</h2>
+      <div class="grid" style="--c:3">
+        <figure class="ph" data-src="images/S10.jpg"><div class="slot"><span class="n">S10</span><svg><use href="#cam"/></svg></div><figcaption>Panels with crinkle and mirror layers basted</figcaption></figure>
+        <figure class="ph" data-src="images/S11.jpg"><div class="slot"><span class="n">S11</span><svg><use href="#cam"/></svg></div><figcaption>Tags pinned into a seam</figcaption></figure>
+        <figure class="ph" data-src="images/S12.jpg"><div class="slot"><span class="n">S12</span><svg><use href="#cam"/></svg></div><figcaption>At the machine, close on the presser foot</figcaption></figure>
+        <figure class="ph" data-src="images/S13.jpg"><div class="slot"><span class="n">S13</span><svg><use href="#cam"/></svg></div><figcaption>Inside out, before turning</figcaption></figure>
+        <figure class="ph" data-src="images/S14.jpg"><div class="slot"><span class="n">S14</span><svg><use href="#cam"/></svg></div><figcaption>Stuffing through the opening</figcaption></figure>
+        <figure class="ph" data-src="images/S15.jpg"><div class="slot"><span class="n">S15</span><svg><use href="#cam"/></svg></div><figcaption>Ladder stitch closing the last seam</figcaption></figure>
+      </div>
+  </div>
+</section>
     <section class="cl" id="final">
   <div class="card">
-    <div class="kicker">08 · Outcome</div>
+    <span class="ts-label">08 — Outcome</span>
     <h2>The finished cube</h2>
-    <figure class="ph" data-src="images/S16.jpg" style="--ar:4/3;margin-top:14px"><div class="slot"><span class="n">S16</span><svg><use href="#cam"/></svg></div><figcaption>Hero: three-quarter view on a plain background, soft window light</figcaption></figure>
-    <div class="grid" style="margin-top:14px">
-      <figure class="ph" data-src="images/S17.jpg" style="--ar:1"><div class="slot"><span class="n">S17</span><svg><use href="#cam"/></svg></div><figcaption>Macro of a seam and tag, to show the stitching quality</figcaption></figure>
-      <figure class="ph" data-src="images/S18.jpg" style="--ar:1"><div class="slot"><span class="n">S18</span><svg><use href="#cam"/></svg></div><figcaption>In use: baby's hands only, for scale and story</figcaption></figure>
-    </div>
+      <figure class="ph" data-src="images/S16.jpg"><div class="slot"><span class="n">S16</span><svg><use href="#cam"/></svg></div><figcaption>Hero: three-quarter view on a plain background, soft window light</figcaption></figure>
+      <div class="grid">
+        <figure class="ph" data-src="images/S17.jpg" style="--ar:1"><div class="slot"><span class="n">S17</span><svg><use href="#cam"/></svg></div><figcaption>Macro of a seam and tag, to show the stitching quality</figcaption></figure>
+        <figure class="ph" data-src="images/S18.jpg" style="--ar:1"><div class="slot"><span class="n">S18</span><svg><use href="#cam"/></svg></div><figcaption>In use: baby's hands only, for scale and story</figcaption></figure>
+      </div>
   </div>
 </section>
     <section class="cl" id="reflection">
   <div class="card">
-    <div class="kicker">09 · Reflection</div>
+    <span class="ts-label">09 — Reflection</span>
     <h2>What I'd do next</h2>
-    <p>Three or four honest sentences: what worked, what you'd change for a production run (pattern grading, cheaper fabrics, a sewing-order sheet for a factory), and what the project taught you about designing soft goods.</p>
-    <figure class="ph" data-src="images/S19.jpg" style="--ar:16/9;margin-top:14px"><div class="slot"><span class="n">S19</span><svg><use href="#cam"/></svg></div><figcaption>Everything together: cube, prototypes, pattern and offcuts, laid out flat</figcaption></figure>
+      <p>Three or four honest sentences: what worked, what you'd change for a production run (pattern grading, cheaper fabrics, a sewing-order sheet for a factory), and what the project taught you about designing soft goods.</p>
+      <figure class="ph" data-src="images/S19.jpg" style="--ar:16/9"><div class="slot"><span class="n">S19</span><svg><use href="#cam"/></svg></div><figcaption>Everything together: cube, prototypes, pattern and offcuts, laid out flat</figcaption></figure>
   </div>
 </section>
   </div>
@@ -216,6 +242,7 @@
 </main>
 
 <script src="../../js/photos.js"></script>
+<script src="../../js/project.js"></script>
 <script src="cube.js"></script>
 <script type="module" src="splat.js"></script>
 </body>

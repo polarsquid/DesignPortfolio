@@ -3,60 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio — Industrial Design</title>
-<meta name="description" content="Industrial design portfolio: soft goods, products and making.">
-<meta name="claude:search" content="Landing page of an industrial design portfolio. Project cards are pinned to a dark green cutting-mat background like a crit wall; each opens a full case study, starting with a hand-sewn sensory cube toy. Contact details sit in the footer.">
+<title>Two Sea Studio — Industrial design</title>
+<meta name="description" content="Two Sea Studio is an industrial design studio: objects and furniture, soft goods, graphics, code and photography.">
+<meta name="theme-color" content="#e8e6e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo/logo-ink.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800;900&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/home.css">
 </head>
-<body class="mat">
-<header class="bar">
-  <a class="brand" href="index.html">Your Name <span>/ Industrial design</span></a>
-  <nav class="chips" aria-label="Site">
-    <a href="#work" aria-current="true">Work</a><a href="#contact">Contact</a>
+<body>
+<div class="page">
+
+<header class="site-head">
+  <a class="brand" href="index.html">
+    <picture>
+      <source srcset="assets/logo/logo-light.png" media="(prefers-color-scheme: dark)">
+      <img src="assets/logo/logo-ink.png" alt="" width="28" height="32">
+    </picture>
+    <span>Two Sea Studio</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#work" aria-current="page">Work</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<main class="wrap">
-  <section class="hello">
-    <span class="sample">Replace your name, intro and contact details</span>
-    <h1>Your Name</h1>
-    <p>Industrial designer. I design and make physical products, from first sketch and pattern through prototypes to the finished object.</p>
+<main>
+  <section class="hero">
+    <h1>Made to<br>be seen.</h1>
+    <div>
+      <p>Two Sea Studio is an industrial design studio with a broad range of interests: objects and furniture, soft goods, graphics, code and photography.</p>
+      <span class="ts-caption">[CITY] / Est. [YEAR]</span>
+    </div>
   </section>
 
-  <section id="work" class="wall" aria-label="Projects">
-    <!-- One <a class="proj"> per project. Copy this block for the next one. -->
-    <a class="proj" href="projects/sensory-cube/cube-index.html">
-      <article class="card">
-        <figure class="ph" data-src="projects/sensory-cube/images/cover.jpg" data-alt="Sensory cube, the finished toy">
-          <div class="slot" style="background:#e9e4d8">
-            <svg viewBox="0 0 120 120" style="width:46%;height:auto" aria-hidden="true">
-              <path d="M60 14 104 36 60 58 16 36Z" fill="#d9a441"/><path d="M16 36 60 58V108L16 86Z" fill="#c8674a"/><path d="M104 36 60 58V108L104 86Z" fill="#8fa58c"/>
-              <g fill="#f3ead6"><circle cx="60" cy="30" r="3"/><circle cx="44" cy="37" r="3"/><circle cx="76" cy="37" r="3"/><circle cx="60" cy="44" r="3"/></g>
-              <path d="M22 60q10-6 18 2t16 2M22 76q10-6 18 2t16 2" stroke="#f3e4d6" stroke-width="3" fill="none"/>
+  <section id="work" class="work" aria-labelledby="work-label">
+    <div class="work-bar">
+      <span class="ts-label" id="work-label">Index — <span data-count>02</span> parts</span>
+      <div class="ts-chips" role="group" aria-label="Filter by discipline">
+        <button class="ts-chip" type="button" data-filter="All" aria-pressed="true">All</button>
+        <button class="ts-chip" type="button" data-filter="Objects" aria-pressed="false">Objects</button>
+        <button class="ts-chip" type="button" data-filter="Soft goods" aria-pressed="false">Soft goods</button>
+        <button class="ts-chip" type="button" data-filter="Graphics" aria-pressed="false">Graphics</button>
+        <button class="ts-chip" type="button" data-filter="Code" aria-pressed="false">Code</button>
+        <button class="ts-chip" type="button" data-filter="Photo" aria-pressed="false">Photo</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <!-- ONE CARD PER PROJECT. Copy this whole <a> block for the next project and change:
+           href, data-discipline (Objects, Soft goods, Graphics, Code or Photo), the photo path,
+           the render (an <img> of your render on the stage colour, or keep an inline SVG),
+           the part number, title and caption. Newest first. -->
+      <a class="ts-card" href="projects/porada-table/index.html" data-discipline="Objects">
+        <div class="ts-card__media" data-xray data-r="90">
+          <figure class="ts-card__photo ph" data-src="projects/porada-table/images/cover.jpg" data-alt="The Porada Table">
+            <div class="slot ph-slot"><span>Photo coming</span></div>
+          </figure>
+          <div class="ts-card__render" aria-hidden="true">
+            <svg class="ts-render" viewBox="0 0 200 200" aria-hidden="true">
+          <ellipse cx="100" cy="176" rx="82" ry="12" fill="#000" opacity=".12"/>
+          <path d="M112 50 V116" stroke-width="7" stroke-linecap="round" style="stroke:var(--render-shade)"/>
+          <path d="M36 88 V158 M164 80 V150" stroke-width="7" stroke-linecap="round" style="stroke:var(--render-side)"/>
+          <polygon points="28,80 88,112 88,119 28,87" style="fill:var(--render-side)"/>
+          <polygon points="88,112 172,72 172,79 88,119" style="fill:var(--render-shade)"/>
+          <polygon points="28,80 112,40 172,72 88,112" style="fill:var(--render-top)"/>
+          <path d="M88 119 V186" stroke-width="7" stroke-linecap="round" style="stroke:var(--render-side)"/>
+          <circle cx="100" cy="76" r="5" style="fill:var(--signal)"/>
+        </svg>
+          </div>
+          <span class="ts-card__state"><span class="ts-led"></span><span class="ts-label" data-state style="color:var(--ink)">Render</span></span>
+        </div>
+        <div class="ts-card__foot">
+          <span class="ts-part">TS-002</span>
+          <span class="ts-card__title">Porada Table</span>
+          <span class="ts-caption">Furniture / [YEAR]</span>
+        </div>
+      </a>
+      <a class="ts-card" href="projects/sensory-cube/cube-index.html" data-discipline="Soft goods">
+        <div class="ts-card__media" data-xray data-r="90">
+          <figure class="ts-card__photo ph" data-src="projects/sensory-cube/images/cover.jpg" data-alt="The finished Sensory Cube">
+            <div class="slot ph-slot"><span>Photo coming</span></div>
+          </figure>
+          <div class="ts-card__render" aria-hidden="true">
+            <svg class="ts-render" viewBox="0 0 200 200">
+              <ellipse cx="100" cy="184" rx="70" ry="9" fill="#000" opacity=".12"/>
+              <g stroke-linejoin="round" stroke-width="10">
+                <polygon class="r-top" points="100,34 166,72 100,110 34,72" style="stroke:var(--render-top)"/>
+                <polygon class="r-side" points="34,72 100,110 100,176 34,138" style="stroke:var(--render-side)"/>
+                <polygon class="r-shade" points="100,110 166,72 166,138 100,176" style="stroke:var(--render-shade)"/>
+              </g>
+              <circle cx="100" cy="72" r="6" style="fill:var(--signal)"/>
             </svg>
           </div>
-        </figure>
-        <div class="kicker">Soft goods · 2026</div>
-        <h2>Sensory cube</h2>
-        <p>A hand-sewn plush cube for babies: six faces, six ways to touch, hear and look.</p>
-        <div class="tags"><span>Pattern making</span><span>Prototyping</span><span>Sewing</span><span>3D capture</span></div>
-      </article>
-    </a>
-
-    <div class="empty">Next project<br>goes here</div>
-    <div class="empty">And another</div>
+          <span class="ts-card__state"><span class="ts-led"></span><span class="ts-label" data-state style="color:var(--ink)">Render</span></span>
+        </div>
+        <div class="ts-card__foot">
+          <span class="ts-part">TS-001</span>
+          <span class="ts-card__title">Sensory Cube</span>
+          <span class="ts-caption">Soft goods / 2026</span>
+        </div>
+      </a>
+    </div>
+    <p class="cards-empty" hidden>Nothing in this discipline yet.</p>
   </section>
 
-  <footer id="contact" class="foot">
-    <span><b>Email</b> ___@___</span>
-    <span><b>LinkedIn</b> ___</span>
-    <span><b>Based in</b> ___</span>
-  </footer>
+  <section id="contact" class="contact">
+    <div>
+      <span class="ts-label">Contact</span>
+      <h2>Have something to make?</h2>
+    </div>
+    <a class="ts-btn ts-btn--signal" href="mailto:[EMAIL]">Get in touch</a>
+    <span class="ts-caption">[EMAIL] / [INSTAGRAM]</span>
+  </section>
 </main>
 
+<footer class="site-foot">
+  <span>© Two Sea Studio</span>
+  <span>[CITY]</span>
+</footer>
+
+</div>
 <script src="js/photos.js"></script>
+<script src="js/xray.js"></script>
+<script src="js/filter.js"></script>
 </body>
 </html>

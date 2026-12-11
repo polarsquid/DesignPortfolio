@@ -1,70 +1,109 @@
-/* Shared styles for the whole portfolio.
-   VOICE: a designer's workbench, precise and calm, with a little handmade warmth.
-   IDEA: a self-healing cutting mat with work pinned out on it like a crit wall.
-   COLOUR and TYPE: mat green field, paper cards, masking-tape orange; Archivo wide + Inter, mono only for dimensions.
-   Every page links this file; project pages add their own CSS on top. */
+/* Two Sea Studio: page layout shared by every page.
+   Colours, type and spacing come from tokens.css; buttons, chips and cards from components.css.
+   Order to link on every page: tokens.css, components.css, site.css, then any page CSS. */
 
-:root{
-  color-scheme:light dark;
-  --mat:light-dark(#24463b,#17302a);
-  --grid:light-dark(rgba(255,255,255,.09),rgba(255,255,255,.06));
-  --grid2:light-dark(rgba(255,255,255,.2),rgba(255,255,255,.13));
-  --paper:light-dark(#f5f3ee,#e9e6de);
-  --ink:#17191a;
-  --mute:#5d625f;
-  --tape:#ff5a1f;
-  --bar:light-dark(#f5f3ee,#111c19);
-  --barink:light-dark(#17191a,#e8ebe8);
-  --line:rgba(23,25,26,.14);
-}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:118%;margin:0;line-height:1.05;text-wrap:balance}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.55 var(--font-sans);overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--font-sans);text-wrap:balance}
+p{margin:0}
 a{color:inherit}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--tape);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* Cutting-mat background: 20 px minor grid, 100 px major grid */
-.mat{background:
-  linear-gradient(var(--grid2) 1px,transparent 1px) 0 0/100px 100px,
-  linear-gradient(90deg,var(--grid2) 1px,transparent 1px) 0 0/100px 100px,
-  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,
-  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px,
-  var(--mat)}
+/* Page frame */
+.page{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3.4vw,48px)}
 
-/* Top bar */
-.bar{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:12px;padding:8px max(2vw,12px);background:var(--bar);color:var(--barink);border-bottom:1px solid rgba(127,127,127,.25);min-height:53px}
-.brand{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:700;white-space:nowrap;font-size:15px;text-decoration:none}
-.brand span{font-weight:400;opacity:.65}
-.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-.chips a,.chips button{flex:none;border:0;background:none;color:inherit;padding:0 10px;height:36px;line-height:36px;border-radius:18px;font-size:14px;white-space:nowrap;text-decoration:none}
-.chips a:hover,.chips button:hover{background:rgba(127,127,127,.15)}
-.chips [aria-current=true]{background:var(--barink);color:var(--bar)}
-.tools{display:flex;gap:4px;align-items:center;flex:none}
-.tools button{height:36px;min-width:36px;border:1px solid rgba(127,127,127,.35);background:none;color:inherit;border-radius:8px;padding:0 10px;font-size:14px}
-@media(max-width:760px){.brand span{display:none}}
+/* Header */
+.site-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding:28px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:32px;width:auto;display:block}
+.brand span{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.site-nav{display:flex;gap:24px;margin-left:auto}
+.site-nav a{font:500 12px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mute);padding:14px 0}
+.site-nav a[aria-current="page"],.site-nav a:hover{color:var(--ink)}
 
-/* Paper cards with a strip of masking tape */
-.card{position:relative;background:var(--paper);border-radius:3px;padding:28px 30px 30px;box-shadow:0 1px 0 rgba(0,0,0,.25),0 14px 30px -12px rgba(0,0,0,.45)}
-.card::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;background:var(--tape);opacity:.85;transform:rotate(-2deg)}
-.card h2{font-size:34px;font-weight:700;margin-bottom:12px}
-.card h3{font-size:18px;font-weight:600;margin:20px 0 6px}
-.card p{margin:0 0 10px;color:#2b2f2d;max-width:62ch}
-.kicker{font-size:14px;color:var(--mute);margin-bottom:6px}
-.sample{display:inline-block;font-size:13px;color:#8a3a12;background:#ffe5d8;border-radius:3px;padding:2px 8px;margin-bottom:14px}
+/* Footer */
+.site-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:0 0 40px;font:400 12px/18px var(--font-mono);color:var(--mute)}
+.site-foot a{color:inherit}
 
-/* Photo grids: add or remove <figure class="ph"> freely, rows wrap on their own.
-   Set columns per grid with style="--c:3" */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(var(--c,2),minmax(0,1fr))}
+/* Contact band */
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px;padding:clamp(28px,4vw,48px);margin:0 0 48px;border-radius:var(--radius-lg);background:var(--ink);color:var(--on-ink)}
+.contact > div{flex:1 1 420px;display:flex;flex-direction:column;gap:10px}
+.contact .ts-label{color:var(--on-ink);opacity:.72}
+.contact h2{font-size:clamp(32px,4vw,48px);line-height:1;font-weight:700;letter-spacing:-.03em}
+.contact .ts-caption{color:var(--on-ink);opacity:.72;font-size:13px}
+
+/* ---------- Home ---------- */
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 48px;padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero h1{flex:1 1 560px;font-size:clamp(48px,7vw,104px);line-height:.92;font-weight:700;letter-spacing:-.04em}
+.hero > div{flex:1 1 320px;max-width:440px;display:flex;flex-direction:column;gap:20px}
+.hero p{font-size:18px;line-height:1.5}
+
+.work{padding:40px 0 96px;display:flex;flex-direction:column;gap:28px}
+.work-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.work-bar .ts-chips{margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--space-5)}
+.cards .ts-card[hidden]{display:none}
+.cards-empty{padding:48px 0;color:var(--mute)}
+
+/* Card photo layer: placeholder until the photo file exists (js/photos.js swaps it in) */
+.ts-card__photo.ph-slot,.ph-slot{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--render-side) 0 10px,var(--render-shade) 10px 20px)}
+.ph-slot span{font:500 12px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--panel);color:var(--ink);padding:6px 10px;border-radius:var(--radius-sm)}
+.ts-card__render svg{width:58%;height:58%}
+.ts-card__foot{flex-wrap:wrap;row-gap:4px}
+.ts-card__foot .ts-part{white-space:nowrap}
+.ts-card__foot .ts-caption{white-space:nowrap}
+.ts-card__photo .slot{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:repeating-linear-gradient(45deg,var(--render-side) 0 10px,var(--render-shade) 10px 20px)}
+.ts-card__photo img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0}
+
+/* ---------- Project page ---------- */
+.feature{display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:stretch;padding:8px 0 0}
+.feature-info{flex:1 1 260px;max-width:320px;display:flex;flex-direction:column;gap:16px;padding:8px 0}
+.feature-info h1{font-size:clamp(36px,4vw,48px);line-height:1;font-weight:700;letter-spacing:-.03em}
+.feature-info p{font-size:16px}
+.feature-stage{flex:999 1 480px;position:relative;min-height:clamp(360px,48vw,620px);border-radius:var(--radius-lg);overflow:hidden;background:var(--stage)}
+.feature-stage > .layer{position:absolute;inset:0;transition:opacity .3s ease-out}
+.feature-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.feature-stage .ph,.feature-stage .ph img,.feature-stage .ph .slot{width:100%;height:100%;margin:0}
+.feature-stage .ph img{object-fit:cover;aspect-ratio:auto;border-radius:0}
+.feature-stage > .layer{opacity:0;pointer-events:none}
+.feature-stage[data-view="3d"] .layer-3d,.feature-stage[data-view="render"] .layer-render,.feature-stage[data-view="photo"] .layer-photo{opacity:1;pointer-events:auto}
+.feature-stage .layer-render{display:flex;align-items:center;justify-content:center}
+.feature-stage .layer-render svg{width:min(70%,560px);height:auto}
+.feature-state{position:absolute;top:18px;left:20px;display:flex;align-items:center;gap:8px;pointer-events:none;color:var(--ink)}
+.feature-note{position:absolute;bottom:16px;right:20px;font:400 12px/18px var(--font-mono);color:var(--mute);pointer-events:none;text-align:right;max-width:70%}
+.feature-panel{flex:1 1 260px;max-width:320px;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--panel);border-radius:var(--radius-md);padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel dl{margin:0;display:flex;flex-direction:column;gap:2px;font:400 13px/20px var(--font-mono)}
+.panel dt{color:var(--mute);font-size:12px;margin-top:8px}
+.panel dt:first-child{margin-top:0}
+.panel dd{margin:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font:500 12px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:10px 10px;border-radius:var(--radius-sm);background:var(--ground)}
+.jump a:hover{background:var(--ink);color:var(--on-ink)}
+@media (max-width:860px){.feature-info,.feature-panel{max-width:none}}
+
+/* Case study sections: label column + content column */
+.study{padding:96px 0 64px;display:flex;flex-direction:column}
+.sec{display:flex;flex-wrap:wrap;gap:16px 48px;padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.sec-head{flex:1 1 240px;max-width:360px;display:flex;flex-direction:column;gap:10px}
+.sec-head h2{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.sec-body{flex:999 1 560px;display:flex;flex-direction:column;gap:16px}
+.sec-body > p{max-width:64ch}
+.sec-body h3{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin-top:8px}
+.sample{align-self:flex-start;font:500 12px/16px var(--font-mono);letter-spacing:.04em;color:var(--ink-on-signal);background:var(--signal);border-radius:var(--radius-sm);padding:4px 8px}
+
+/* Photo grids: add or remove <figure class="ph"> freely; set columns with style="--c:3" */
+.grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(var(--c,2),minmax(0,1fr))}
 .ph{margin:0}
-.ph .slot{position:relative;aspect-ratio:var(--ar,4/3);border:1.5px dashed #a6aaa5;border-radius:2px;display:grid;place-items:center;color:#8c918d;
-  background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(0,0,0,.035) 10px 11px)}
+.ph .slot{position:relative;aspect-ratio:var(--ar,4/3);border-radius:var(--radius-md);display:grid;place-items:center;color:var(--mute);
+  background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--line) 45%,transparent) 10px 11px),var(--panel);border:1.5px dashed var(--line)}
 .ph .slot svg{width:34px;height:34px}
-.ph .n{position:absolute;top:8px;left:10px;font-family:"JetBrains Mono",monospace;font-size:12px;color:#5d625f}
-.ph img{display:block;width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:2px;background:#ddd}
-.ph figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
-@media(max-width:600px){.card{padding:22px 18px}.card h2{font-size:28px}.grid{--c:1!important}}
+.ph .n{position:absolute;top:10px;left:12px;font:500 12px/16px var(--font-mono);color:var(--mute)}
+.ph img{display:block;width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:var(--radius-md);background:var(--stage)}
+.ph figcaption{font:400 12px/18px var(--font-mono);color:var(--mute);margin-top:8px}
+.ph figcaption b{color:var(--ink);font-weight:500}
+@media (max-width:600px){.grid{--c:1!important}}
