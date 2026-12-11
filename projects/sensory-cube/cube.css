@@ -59,6 +59,8 @@ body:not(.list) #vp img{-webkit-user-drag:none}
 /* Six faces */
 .net{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start;color:var(--ink)}
 .net svg{width:100%;height:auto}
+.net .ph .slot svg.netsvg{width:92%;height:auto}
+.net .ph{align-self:start}
 .net ol{margin:0;padding:0;list-style:none;font-size:15px}
 .net li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .net li b{font:900 18px/1.3 var(--font-dot);color:var(--signal-text)}
@@ -79,6 +81,6 @@ body.list #vp{position:static;overflow:visible;cursor:auto;touch-action:auto;pad
 body.list #world{position:static;transform:none!important;flex-direction:column;align-items:stretch;gap:40px;padding:0;max-width:900px;margin:0 auto}
 body.list .col{display:contents}
 body.list .ruler,body.list .zbtn,body.list #zl{display:none}
-#overview{order:1}#object{order:2}#brief{order:3}#research{order:4}#faces{order:5}#pattern{order:6}
-#prototypes{order:7}#construction{order:8}#specs{order:9}#final{order:10}#reflection{order:11}
+#overview{order:1}#object{order:2}#brief{order:3}#inspiration{order:4}#intent{order:5}#planning{order:6}
+#materials{order:7}#construction{order:8}#seams{order:9}#final{order:10}#reflection{order:11}
 @media (max-width:640px){.net{grid-template-columns:1fr}.hero-t{font-size:44px}.card{padding:24px 20px}}
